@@ -15,6 +15,10 @@ static var PALETTE := {
 	"sky": Color("#6a8aaa"),
 	"rock": Color("#333333"),
 	"ship": Color("#4a3a3a"),
+	"valley": Color("#4a6a5a"),
+	"shallows": Color("#4a7aaa"),
+	"hill": Color("#7a7a4a"),
+	"gate": Color("#1a0a2a"),
 }
 
 static func color_for(terrain_id: String) -> Color:

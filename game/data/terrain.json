@@ -8,5 +8,9 @@
   "sea":      {"name": "海",         "cost": 2, "evade": 0,  "def": 0,  "domain": "sea",   "block": false},
   "sky":      {"name": "空中",       "cost": 1, "evade": 0,  "def": 0,  "domain": "air",   "block": false},
   "rock":     {"name": "崖",         "cost": 1, "evade": 0,  "def": 0,  "domain": "land",  "block": true},
-  "ship":     {"name": "艦",         "cost": 1, "evade": 0,  "def": 20, "domain": "land",  "block": true}
+  "ship":     {"name": "艦",         "cost": 1, "evade": 0,  "def": 20, "domain": "land",  "block": true},
+  "valley":   {"name": "渓谷",       "cost": 3, "evade": 15, "def": 10, "domain": "land",  "block": false},
+  "shallows": {"name": "浅瀬",       "cost": 1, "evade": 0,  "def": 0,  "domain": "sea",   "block": false},
+  "hill":     {"name": "丘陵",       "cost": 2, "evade": 10, "def": 15, "domain": "land",  "block": false},
+  "gate":     {"name": "界喰の門",   "cost": 1, "evade": 0,  "def": 0,  "domain": "land",  "block": true}
 }

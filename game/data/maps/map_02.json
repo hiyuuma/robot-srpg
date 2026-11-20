@@ -1,0 +1,62 @@
+{
+  "id": "map_02", "name": "晶石の谷、交差する銃口",
+  "legend": {".": "plain", "r": "road", "F": "factory", "f": "forest", "b": "bridge", "s": "sea", "m": "mountain", "X": "rock", "S": "ship", "v": "valley", "h": "hill", "w": "shallows", "g": "gate"},
+  "rows": [
+    "hhhhhhhhhhhhhhhh",
+    "hhh..hh..hh...hh",
+    "hf...ff...ff...f",
+    "ff..vvf....ff...",
+    "f...vv....ff.ff.",
+    "ff......SS....ff",
+    "f.......SS...v.f",
+    "..f...f......vff",
+    ".rff...r..ff..ww",
+    ".r..f..r..f...ww",
+    "rr......r...f..w",
+    "r.....r....ff..."
+  ],
+  "win": {"type": "annihilate"},
+  "lose": {"type": "units_dead", "pilots": ["hiura_tetta", "sena_wataru", "cedric_levere"]},
+  "spawns": {
+    "initial": [
+      {"id": "p_tetta", "unit": "magrade", "pilot": "hiura_tetta", "side": "player", "pos": [1, 10]},
+      {"id": "p_suzu", "unit": "kagaribi", "pilot": "kajitani_suzu", "side": "player", "pos": [2, 10]},
+      {"id": "p_genzo", "unit": "gouzan", "pilot": "iwakura_genzo", "side": "player", "pos": [0, 11]},
+      {"id": "p_sena", "unit": "kestrel_07", "pilot": "sena_wataru", "side": "player", "pos": [1, 11]},
+      {"id": "p_tsumugi", "unit": "longbow_09", "pilot": "hozumi_tsumugi", "side": "player", "pos": [2, 11]},
+      {"id": "p_renji", "unit": "halberd_03", "pilot": "kashimura_renji", "side": "player", "pos": [3, 11]},
+      {"id": "p_cedric", "unit": "eldmir", "pilot": "cedric_levere", "side": "player", "pos": [9, 7]},
+      {"id": "p_iris", "unit": "cordia", "pilot": "iris_valen", "side": "player", "pos": [10, 7]},
+      {"id": "e_kuze", "unit": "enemy_shrike_00", "side": "enemy", "pos": [7, 1], "group": "orlf"},
+      {"id": "e_rifle1", "unit": "enemy_orlf_rifle", "side": "enemy", "pos": [3, 1], "group": "orlf"},
+      {"id": "e_rifle2", "unit": "enemy_orlf_rifle", "side": "enemy", "pos": [4, 1], "group": "orlf"},
+      {"id": "e_rifle3", "unit": "enemy_orlf_rifle", "side": "enemy", "pos": [11, 1], "group": "orlf"},
+      {"id": "e_rifle4", "unit": "enemy_orlf_rifle", "side": "enemy", "pos": [12, 1], "group": "orlf"},
+      {"id": "e_msl1", "unit": "enemy_orlf_missile", "side": "enemy", "pos": [8, 2], "group": "orlf"},
+      {"id": "e_msl2", "unit": "enemy_orlf_missile", "side": "enemy", "pos": [14, 2], "group": "orlf"}
+    ],
+    "events": [
+      {
+        "id": "ep02_kaishoku_ambush",
+        "triggers": [
+          {"type": "turn", "turn": 4, "phase": "enemy"},
+          {"type": "hp_below", "unit": "enemy_shrike_00", "pct": 50},
+          {"type": "annihilated"}
+        ],
+        "units": [
+          {"id": "e_ks1", "unit": "enemy_kaishoku_scout", "side": "enemy", "pos": [14, 8], "group": "kaishoku"},
+          {"id": "e_ks2", "unit": "enemy_kaishoku_scout", "side": "enemy", "pos": [15, 8], "group": "kaishoku"},
+          {"id": "e_ks3", "unit": "enemy_kaishoku_scout", "side": "enemy", "pos": [14, 9], "group": "kaishoku"},
+          {"id": "e_ks4", "unit": "enemy_kaishoku_scout", "side": "enemy", "pos": [15, 9], "group": "kaishoku"}
+        ],
+        "actions": [
+          {"type": "unlock_weapon", "unit": "eldmir", "weapon": "w_eldmir_4"}
+        ],
+        "talk": "ep02_event_awaken"
+      }
+    ],
+    "duels": [
+      {"units": ["kestrel_07", "enemy_shrike_00"], "talk": "ep02_event_duel"}
+    ]
+  }
+}
