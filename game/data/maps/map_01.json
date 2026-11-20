@@ -14,5 +14,39 @@
     "ssssssssssssss"
   ],
   "win": {"type": "defeat_unit", "unit": "boss"},
-  "lose": {"type": "units_dead", "pilots": ["hiura_tetta", "sena_wataru"]}
+  "lose": {"type": "units_dead", "pilots": ["hiura_tetta", "sena_wataru"]},
+  "spawns": {
+    "initial": [
+      {"id": "p_tetta", "unit": "magrade", "pilot": "hiura_tetta", "side": "player", "pos": [1, 4]},
+      {"id": "p_suzu", "unit": "kagaribi", "pilot": "kajitani_suzu", "side": "player", "pos": [1, 5]},
+      {"id": "e_cw1", "unit": "enemy_crust_walker", "side": "enemy", "pos": [8, 3], "group": "crust"},
+      {"id": "e_cw2", "unit": "enemy_crust_walker", "side": "enemy", "pos": [9, 4], "group": "crust"},
+      {"id": "e_cw3", "unit": "enemy_crust_walker", "side": "enemy", "pos": [8, 5], "group": "crust"},
+      {"id": "e_cw4", "unit": "enemy_crust_walker", "side": "enemy", "pos": [9, 6], "group": "crust"},
+      {"id": "e_sc1", "unit": "enemy_kaishoku_scout", "side": "enemy", "pos": [11, 4], "group": "kaishoku"},
+      {"id": "e_sc2", "unit": "enemy_kaishoku_scout", "side": "enemy", "pos": [11, 5], "group": "kaishoku"}
+    ],
+    "events": [
+      {
+        "id": "ep01_arcline_join",
+        "trigger": {"type": "turn", "turn": 2, "phase": "player"},
+        "units": [
+          {"id": "p_sena", "unit": "kestrel_07", "pilot": "sena_wataru", "side": "player", "pos": [12, 1]},
+          {"id": "p_tsumugi", "unit": "longbow_09", "pilot": "hozumi_tsumugi", "side": "player", "pos": [12, 2]}
+        ],
+        "talk": "ep01_event_ally2"
+      },
+      {
+        "id": "ep01_granitos",
+        "trigger": {"type": "turn", "turn": 3, "phase": "enemy"},
+        "units": [
+          {"id": "e_boss", "unit": "enemy_dolomite", "side": "enemy", "pos": [12, 5], "group": "crust"},
+          {"id": "e_cw5", "unit": "enemy_crust_walker", "side": "enemy", "pos": [12, 6], "group": "crust"},
+          {"id": "e_cw6", "unit": "enemy_crust_walker", "side": "enemy", "pos": [13, 6], "group": "crust"}
+        ],
+        "talk": "ep01_event_boss"
+      }
+    ],
+    "duels": []
+  }
 }

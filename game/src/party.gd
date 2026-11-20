@@ -5,7 +5,10 @@ extends RefCounted
 
 var db: DataDB
 var funds := 0
-var mods: Dictionary = {}  # unit_id -> {param: stage}
+var mods: Dictionary = {}     # unit_id -> {param: stage}
+var roster: Dictionary = {}   # pilot_id -> true (officially joined, deployable)
+var features: Dictionary = {} # feature flag -> true ("modify", "swap")
+var unlocks: Dictionary = {}  # unit_id -> {weapon_id: true} (e.g. eldmir finisher)
 
 func _init(_db: DataDB) -> void:
 	db = _db
@@ -45,6 +48,38 @@ func reward_kill(u: CombatUnit) -> int:
 	funds += f
 	return f
 
+## ---- roster / feature flags / weapon unlocks (episode rewards) ----
+func join(pilot_id: String) -> void:
+	roster[pilot_id] = true
+
+func joined(pilot_id: String) -> bool:
+	return roster.get(pilot_id, false)
+
+func deployable() -> Array:
+	return roster.keys()
+
+func unlock(feature: String) -> void:
+	features[feature] = true
+
+func has_feature(feature: String) -> bool:
+	return features.get(feature, false)
+
+func learn_unlock(unit_id: String, wid: String) -> void:
+	if not unlocks.has(unit_id):
+		unlocks[unit_id] = {}
+	unlocks[unit_id][wid] = true
+
+## apply an episode reward dict: {funds, join[], features[], unlocks{unit:[wid]}}
+func apply_reward(reward: Dictionary) -> void:
+	funds += int(reward.get("funds", 0))
+	for pid in reward.get("join", []):
+		join(pid)
+	for f in reward.get("features", []):
+		unlock(f)
+	for uid in reward.get("unlocks", {}):
+		for wid in reward["unlocks"][uid]:
+			learn_unlock(uid, wid)
+
 ## ---- modification (unit-side, 10 stages) ----
 func mod_stage(unit_id: String, param: String) -> int:
 	return int(mods.get(unit_id, {}).get(param, 0))
@@ -79,12 +114,17 @@ func serialize() -> Dictionary:
 	var pilots := {}
 	for pid in db.pilots:
 		pilots[pid] = db.pilots[pid].duplicate(true)
-	return {"version": SAVE_VERSION, "funds": funds, "mods": mods.duplicate(true), "pilots": pilots}
+	return {"version": SAVE_VERSION, "funds": funds, "mods": mods.duplicate(true),
+		"roster": roster.duplicate(true), "features": features.duplicate(true),
+		"unlocks": unlocks.duplicate(true), "pilots": pilots}
 
 static func deserialize(db: DataDB, d: Dictionary) -> Party:
 	var p := Party.new(db)
 	p.funds = int(d.get("funds", 0))
 	p.mods = d.get("mods", {})
+	p.roster = d.get("roster", {})
+	p.features = d.get("features", {})
+	p.unlocks = d.get("unlocks", {})
 	for pid in d.get("pilots", {}):
 		db.pilots[pid] = d["pilots"][pid]
 	return p

@@ -12,7 +12,12 @@ enum Phase { DIALOGUE, MAP, LOCKED }
 @onready var dialogue: DialogueWindow = $DialogueWindow
 @onready var intermission: IntermissionMenu = $IntermissionMenu
 
+var db: DataDB
+var party: Party
+var rng: Srng
 var session: BattleSession
+var ep_idx := 0
+
 var ui_phase := Phase.DIALOGUE
 var selected: CombatUnit
 var move_from: Vector2i
@@ -22,19 +27,21 @@ var preview_stance := "counter"
 var _move_cancel_pos: Vector2i
 var _result_label: Label
 
+var _talk_queue: Array = []    # scenario file paths to play in order
+var _talk_context := ""        # "pre" | "event" | "enemy_pre" | "combat" | "post"
+var _reward_applied := false
+
 func _ready() -> void:
-	session = BattleSession.bootstrap_map01()
-	map_view.setup(session.battle.map)
-	units.bind(session.battle)
-	map_view.camera.make_current()
-	_wire_signals()
+	db = DataDB.load_all()
+	party = Party.new(db)
+	rng = Srng.new()
+	rng.seed_rng(42)
 	_result_label = Label.new()
 	_result_label.set_anchors_preset(Control.PRESET_CENTER_TOP)
 	_result_label.position = Vector2(520, 8)
 	add_child(_result_label)
-	dialogue.start()
-	ui_phase = Phase.DIALOGUE
-	_refresh_hud()
+	_wire_signals()
+	_start_episode(0)
 
 func _wire_signals() -> void:
 	map_view.cursor_moved.connect(_on_cursor_moved)
@@ -50,9 +57,72 @@ func _wire_signals() -> void:
 	status.closed.connect(func(): ui_phase = Phase.MAP)
 	intermission.closed.connect(func(): ui_phase = Phase.MAP)
 
-func _on_dialogue_done() -> void:
-	ui_phase = Phase.MAP
+## ---- episode / talk flow ----
+func _start_episode(idx: int) -> void:
+	if idx >= db.episodes.size():
+		_result_label.text = "第1部完（バーティカルスライス終了）"
+		ui_phase = Phase.LOCKED
+		return
+	ep_idx = idx
+	_reward_applied = false
+	session = BattleSession.bootstrap_episode(db.episodes[idx], db, party, rng)
+	map_view.setup(session.battle.map)
+	units.bind(session.battle)
+	map_view.camera.make_current()
+	_talk_context = "pre"
+	_queue_talk(session.episode.get("pre", ""))
+	_play_next_talk()
 	_refresh_hud()
+
+func _queue_talk(talk: String) -> void:
+	var p := BattleSession.scenario_path(talk)
+	if p != "":
+		_talk_queue.append(p)
+
+func _play_next_talk() -> void:
+	if _talk_queue.is_empty():
+		_on_talks_done()
+		return
+	ui_phase = Phase.DIALOGUE
+	dialogue.start(_talk_queue.pop_front())
+
+func _on_dialogue_done() -> void:
+	_play_next_talk()
+
+func _on_talks_done() -> void:
+	match _talk_context:
+		"pre", "event":
+			ui_phase = Phase.MAP
+		"enemy_pre":
+			_enemy_steps()
+		"combat":
+			ui_phase = Phase.MAP
+			commands.show_stances()
+		"post":
+			ui_phase = Phase.LOCKED
+			_start_episode(ep_idx + 1)
+		_:
+			ui_phase = Phase.MAP
+	_talk_context = ""
+	_refresh_hud()
+
+## collect fired battle events; queue their talks if scenario files exist
+func _drain_events() -> void:
+	for ev in session.battle.poll_events():
+		if not ev.get("units", []).is_empty():
+			units.refresh()
+		_queue_talk(ev.get("talk", ""))
+
+func _on_battle_result() -> void:
+	if session.battle.result == "victory" and not _reward_applied:
+		_reward_applied = true
+		party.apply_reward(session.episode.get("reward", {}))
+		_talk_context = "post"
+		_queue_talk(session.episode.get("post", ""))
+		_play_next_talk()
+	elif session.battle.result == "defeat":
+		_result_label.text = "敗北…"
+		ui_phase = Phase.LOCKED
 
 func _refresh_hud() -> void:
 	hud.set_phase(session.battle)
@@ -93,7 +163,6 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			return
-		# Arrow-key pan camera with middle mouse alternative: hold Space+drag handled in map_view
 	if event is InputEventKey and event.pressed and event.keycode == KEY_EQUAL:
 		map_view.camera.zoom *= 1.1
 	if event is InputEventKey and event.pressed and event.keycode == KEY_MINUS:
@@ -106,6 +175,8 @@ func _close_overlays() -> void:
 	intermission._close()
 	map_view.clear_highlights()
 	selected = null
+	pending_weapon = ""
+	pending_target = null
 
 func _confirm_cell() -> void:
 	if ui_phase != Phase.MAP:
@@ -123,7 +194,13 @@ func _on_cell_clicked(cell: Vector2i) -> void:
 			var weapons := session.weapons_on_target_at(selected, selected.pos, cell)
 			if pending_weapon in weapons or Weapons.check_use_on(selected, session.db.weapon(pending_weapon), cell, session.battle.map) == "":
 				pending_target = u
-				commands.show_stances()
+				var talk := session.battle.events.duel_for(selected, u)
+				if talk != "" and BattleSession.scenario_path(talk) != "":
+					_talk_context = "combat"
+					_queue_talk(talk)
+					_play_next_talk()
+				else:
+					commands.show_stances()
 		return
 	if selected == null:
 		if u and u.side == "player" and not u.acted:
@@ -138,7 +215,7 @@ func _on_cell_clicked(cell: Vector2i) -> void:
 			map_view.clear_highlights()
 			commands.show_root()
 			_refresh_attack_overlay()
-		return
+
 func _select_unit(u: CombatUnit) -> void:
 	selected = u
 	move_from = u.pos
@@ -160,15 +237,14 @@ func _on_command(cmd: String) -> void:
 			var names: PackedStringArray = []
 			for wid in selected.weapon_ids():
 				var w: Dictionary = session.db.weapon(wid)
-				if session.battle.map and true:
-					var ok := false
-					for e in session.battle.alive_units("enemy"):
-						if Weapons.check_use_on_at(selected, w, selected.pos, e.pos, session.battle.map) == "":
-							ok = true
-							break
-					if ok:
-						ids.append(wid)
-						names.append(w.get("name", wid))
+				var ok := false
+				for e in session.battle.alive_units("enemy"):
+					if Weapons.check_use_on_at(selected, w, selected.pos, e.pos, session.battle.map) == "":
+						ok = true
+						break
+				if ok:
+					ids.append(wid)
+					names.append(w.get("name", wid))
 			if ids.is_empty():
 				_show_msg("射程内に攻撃可能な武装がありません")
 			else:
@@ -203,7 +279,7 @@ func _on_spirit(sid: String) -> void:
 	var s: Dictionary = session.db.spirit(sid)
 	if s.get("target") == "ally":
 		_show_msg("味方を選択して精神を発動")
-		# simplified: target self unit on same cell select — pick selected for gekirei demo
+		# simplified: target first castable ally — proper selection UI is C03
 		for ally in session.battle.alive_units("player"):
 			if session.spirits.cast(selected, sid, ally) == "":
 				_show_msg("%s 発動" % s.name)
@@ -242,6 +318,7 @@ func _execute_attack() -> void:
 	pending_target = null
 	commands.hide_menu()
 	units.refresh()
+	_drain_events()
 	session.battle.evaluate()
 	var msg := "命中" if res.get("hit", false) else "外れ"
 	if res.get("damage", 0) > 0:
@@ -266,6 +343,13 @@ func _after_action() -> void:
 	preview.hide_preview()
 	units.refresh()
 	_refresh_hud()
+	if session.battle.result != "":
+		_on_battle_result()
+		return
+	if not _talk_queue.is_empty():
+		_talk_context = "event"
+		_play_next_talk()
+		return
 	if session.battle.active_side().is_empty() and session.battle.phase == Battle.SIDE_PLAYER:
 		_end_player_phase()
 
@@ -273,19 +357,25 @@ func _end_player_phase() -> void:
 	if session.battle.phase != Battle.SIDE_PLAYER:
 		return
 	session.battle.end_phase()
+	_drain_events()
 	_refresh_hud()
 	if session.battle.phase == Battle.SIDE_ENEMY:
 		_run_enemy_turn()
 
 func _run_enemy_turn() -> void:
 	ui_phase = Phase.LOCKED
-	call_deferred("_enemy_steps")
+	if not _talk_queue.is_empty():
+		_talk_context = "enemy_pre"
+		_play_next_talk()
+	else:
+		call_deferred("_enemy_steps")
 
 func _enemy_steps() -> void:
 	while session.battle.phase == Battle.SIDE_ENEMY and session.battle.result == "":
 		var actors := session.battle.active_side()
 		if actors.is_empty():
 			session.battle.end_phase()
+			_drain_events()
 			break
 		var u: CombatUnit = actors[0]
 		var plan := session.ai.decide(u, session.battle, session.db)
@@ -296,6 +386,7 @@ func _enemy_steps() -> void:
 			Combat.resolve_attack(u, atk["target"], atk["weapon"], session.battle, session.rng)
 		else:
 			session.battle.mark_acted(u)
+		_drain_events()
 		session.battle.evaluate()
 		units.refresh()
 		if session.battle.result != "":
@@ -304,7 +395,10 @@ func _enemy_steps() -> void:
 	_refresh_hud()
 	ui_phase = Phase.MAP
 	if session.battle.result != "":
-		_result_label.text = "勝利!" if session.battle.result == "victory" else "敗北…"
+		_on_battle_result()
+	elif not _talk_queue.is_empty():
+		_talk_context = "event"
+		_play_next_talk()
 
 func _show_msg(text: String) -> void:
 	_result_label.text = text

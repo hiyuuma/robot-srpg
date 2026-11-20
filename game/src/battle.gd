@@ -12,11 +12,16 @@ var turn := 1
 var phase := SIDE_PLAYER
 var result := ""                 # "" | "victory" | "defeat"
 var log: Array = []
+var events: MapEvents
+var pending_events: Array = []   # events queued by phase transitions
+var spawn_mods: Dictionary = {}  # unit_id -> {param: stage} (Party.mods)
+var spawn_unlocks: Dictionary = {} # unit_id -> {weapon_id: true} (Party.unlocks)
 
 static func create(map_data: Dictionary, db: DataDB) -> Battle:
 	var b := Battle.new()
 	b.db = db
 	b.map = GameMap.from_data(map_data, db.terrain)
+	b.events = MapEvents.from_map(map_data)
 	return b
 
 func add_unit(u: CombatUnit, p: Vector2i) -> void:
@@ -64,6 +69,17 @@ func end_phase() -> void:
 	for u in alive_units(phase):
 		u.moved = false
 		u.acted = false
+	if events:
+		pending_events.append_array(events.on_phase_start(self))
+
+## collect newly fired events: queued phase-start events + death/hp triggers.
+## call after combat resolution and after end_phase(). Drains pending_events.
+func poll_events() -> Array:
+	var out := pending_events.duplicate()
+	pending_events.clear()
+	if events:
+		out.append_array(events.on_units_dead(self))
+	return out
 
 ## evaluate win/lose conditions declared in map meta. Returns updated result.
 func evaluate() -> String:
@@ -83,10 +99,13 @@ func _check_win(w: Dictionary) -> bool:
 			return alive_units(SIDE_ENEMY).is_empty()
 		"defeat_unit":
 			var key: String = w.get("unit", "")
-			for u in alive_units(SIDE_ENEMY):
-				if u.unit_id == key or (key == "boss" and u.is_boss):
-					return false
-			return true
+			var found := false
+			for u in units:
+				if u.side == SIDE_ENEMY and (u.unit_id == key or (key == "boss" and u.is_boss)):
+					found = true
+					if u.alive():
+						return false
+			return found  # unspawned boss -> not yet winnable
 	return false
 
 func _check_lose(l: Dictionary) -> bool:

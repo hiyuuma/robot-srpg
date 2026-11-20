@@ -10,6 +10,7 @@ var terrain: Dictionary = {}
 var growth: Dictionary = {}
 var modify: Dictionary = {}
 var maps: Dictionary = {}
+var episodes: Array = []
 
 static func load_all(base := "res://data") -> DataDB:
 	var db := DataDB.new()
@@ -24,6 +25,9 @@ static func load_all(base := "res://data") -> DataDB:
 		var p := "%s/maps/%s.json" % [base, mid]
 		if FileAccess.file_exists(p):
 			db.maps[mid] = _load(p)
+	var ep_path := base + "/episodes.json"
+	if FileAccess.file_exists(ep_path):
+		db.episodes = _load(ep_path)
 	return db
 
 static func _load(path: String) -> Variant:

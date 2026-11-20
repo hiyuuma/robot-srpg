@@ -1,0 +1,36 @@
+[
+ {
+  "id": "ep01",
+  "map": "map_01",
+  "pre": "ep01_pre",
+  "post": "ep01_post",
+  "reward": {
+   "funds": 18000,
+   "join": ["hiura_tetta", "kajitani_suzu", "sena_wataru", "hozumi_tsumugi"],
+   "features": ["modify"]
+  }
+ },
+ {
+  "id": "ep02",
+  "map": "map_02",
+  "pre": "ep02_pre",
+  "post": "ep02_post",
+  "reward": {
+   "funds": 25000,
+   "join": ["iwakura_genzo", "kashimura_renji", "cedric_levere", "iris_valen"],
+   "features": ["swap"],
+   "unlocks": {"eldmir": ["w_eldmir_4"]}
+  }
+ },
+ {
+  "id": "ep03",
+  "map": "map_03",
+  "pre": "ep03_pre",
+  "post": "ep03_post",
+  "reward": {
+   "funds": 40000,
+   "join": ["killian_ash"],
+   "features": []
+  }
+ }
+]

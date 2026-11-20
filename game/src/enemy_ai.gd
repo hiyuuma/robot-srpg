@@ -20,10 +20,10 @@ func _score(att: CombatUnit, def: CombatUnit, wpn: Dictionary, map: GameMap) -> 
 	score -= pct * float(def.hp) * 0.0
 	return score
 
-## pick move destination + attack for one enemy unit
+## pick move destination + attack for one unit (targets = opposing side)
 func decide(u: CombatUnit, b: Battle, db: DataDB) -> Dictionary:
 	var out := {"move": u.pos, "attack": null}
-	var targets := b.alive_units("player")
+	var targets := b.alive_units("enemy" if u.side == "player" else "player")
 	if targets.is_empty():
 		return out
 
@@ -79,7 +79,7 @@ func _approach(u: CombatUnit, goal: Vector2i, reach: Dictionary, b: Battle) -> V
 	return best
 
 func _retreat_cell(u: CombatUnit, b: Battle) -> Vector2i:
-	var threats := b.alive_units("player")
+	var threats := b.alive_units("enemy" if u.side == "player" else "player")
 	var reach := b.map.reachable(u.pos, u.move_range(), u.ratings(), b.occupied(u))
 	var best := u.pos
 	var best_d := -1.0

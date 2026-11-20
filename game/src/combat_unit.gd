@@ -21,6 +21,9 @@ var flags: Dictionary = {}     # spirit effects: id -> {"mode":"once"|"turn"}
 var mods: Dictionary = {}      # param -> stage 0..10 (unit-side modifications)
 var kills := 0
 var is_boss := false
+var group := ""                # spawn group tag (retreat_group events etc.)
+var retreated := false         # removed from battle without being destroyed
+var unlocked: Dictionary = {}  # weapon_id -> true (unlocks locked_weapons)
 
 var _u: Dictionary = {}        # static unit data
 var _p: Dictionary = {}        # pilot data (stats incl. level/exp/sp)
@@ -59,8 +62,19 @@ func move_range() -> int: return int(_u["move"])
 func size() -> String: return _u.get("size", "M")
 func size_rank() -> int: return SIZE_RANK[size()]
 func ratings() -> Dictionary: return _u.get("ratings", {"air": "A", "land": "A", "sea": "C", "space": "B"})
-func weapon_ids() -> Array: return _u.get("weapons", [])
-func alive() -> bool: return hp > 0
+func weapon_ids() -> Array:
+	var out: Array = []
+	var locked: Array = _u.get("locked_weapons", [])
+	for wid in _u.get("weapons", []):
+		if locked.has(wid) and not unlocked.get(wid, false):
+			continue
+		out.append(wid)
+	return out
+
+func unlock_weapon(wid: String) -> void:
+	unlocked[wid] = true
+
+func alive() -> bool: return hp > 0 and not retreated
 
 func has_flag(fid: String) -> bool:
 	return flags.has(fid)
@@ -75,7 +89,8 @@ func add_morale(delta: int) -> void:
 func serialize() -> Dictionary:
 	return {"id": id, "unit_id": unit_id, "pilot_id": pilot_id, "side": side,
 		"pos": [pos.x, pos.y], "hp": hp, "en": en, "morale": morale, "ammo": ammo,
-		"moved": moved, "acted": acted, "flags": flags, "mods": mods, "kills": kills}
+		"moved": moved, "acted": acted, "flags": flags, "mods": mods, "kills": kills,
+		"group": group, "retreated": retreated, "unlocked": unlocked}
 
 static func deserialize(d: Dictionary, db: DataDB) -> CombatUnit:
 	var c := CombatUnit.create(d["id"], d["unit_id"], d["pilot_id"], d["side"], db, d.get("mods", {}))
@@ -83,4 +98,6 @@ static func deserialize(d: Dictionary, db: DataDB) -> CombatUnit:
 	c.hp = d["hp"]; c.en = d["en"]; c.morale = d["morale"]
 	c.ammo = d["ammo"]; c.moved = d["moved"]; c.acted = d["acted"]
 	c.flags = d["flags"]; c.kills = d["kills"]
+	c.group = d.get("group", ""); c.retreated = d.get("retreated", false)
+	c.unlocked = d.get("unlocked", {})
 	return c

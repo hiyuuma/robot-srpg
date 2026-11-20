@@ -9,31 +9,44 @@ var rng: Srng
 var spirits: Spirits
 var ai: EnemyAI
 
+var episode: Dictionary = {}
+
+## scenario JSON path for a talk id ("" if absent; parallel production safe)
+static func scenario_path(talk: String) -> String:
+	if talk == "":
+		return ""
+	var p := "res://data/scenarios/%s.json" % talk
+	return p if FileAccess.file_exists(p) else ""
+
+static func bootstrap_episode(ep: Dictionary, db: DataDB, party: Party, rng: Srng) -> BattleSession:
+	var s := BattleSession.new()
+	s.db = db
+	s.episode = ep
+	s.battle = Battle.create(db.maps[ep["map"]], db)
+	s.battle.spawn_mods = party.mods
+	s.battle.spawn_unlocks = party.unlocks
+	s.party = party
+	s.rng = rng
+	s.spirits = Spirits.new(db)
+	s.ai = EnemyAI.new(rng)
+	Spawner.deploy_initial(s.battle, db)
+	return s
+
 static func bootstrap_map01(seed: int = 42) -> BattleSession:
 	var s := BattleSession.new()
 	s.db = DataDB.load_all()
-	s.battle = Battle.create(s.db.maps["map_01"], s.db)
 	s.party = Party.new(s.db)
 	s.rng = Srng.new()
 	s.rng.seed_rng(seed)
 	s.spirits = Spirits.new(s.db)
 	s.ai = EnemyAI.new(s.rng)
-	_deploy_map01(s)
+	var ep: Dictionary = s.db.episodes[0] if s.db.episodes.size() > 0 else {"map": "map_01"}
+	s.episode = ep
+	s.battle = Battle.create(s.db.maps[ep["map"]], s.db)
+	s.battle.spawn_mods = s.party.mods
+	s.battle.spawn_unlocks = s.party.unlocks
+	Spawner.deploy_initial(s.battle, s.db)
 	return s
-
-static func _deploy_map01(s: BattleSession) -> void:
-	var b := s.battle
-	var db := s.db
-	var mods := s.party.mods
-	var u1 := CombatUnit.create("u1", "magrade", "hiura_tetta", "player", db, mods.get("magrade", {}))
-	var u2 := CombatUnit.create("u2", "kestrel_07", "sena_wataru", "player", db, mods.get("kestrel_07", {}))
-	var e1 := CombatUnit.create("e1", "enemy_crust_walker", "", "enemy", db)
-	var boss := CombatUnit.create("boss1", "enemy_dolomite", "", "enemy", db)
-	boss.is_boss = true
-	b.add_unit(u1, Vector2i(3, 3))
-	b.add_unit(u2, Vector2i(4, 3))
-	b.add_unit(e1, Vector2i(8, 3))
-	b.add_unit(boss, Vector2i(10, 3))
 
 func selected_reachable(unit: CombatUnit) -> Dictionary:
 	return battle.map.reachable(unit.pos, unit.move_range(), unit.ratings(), battle.occupied(unit))
