@@ -1,0 +1,200 @@
+[
+ {
+  "id": "hiura_tetta",
+  "name": "火浦 鉄太",
+  "work": "magrade",
+  "level": 1,
+  "exp": 0,
+  "kills": 0,
+  "melee": 135,
+  "ranged": 105,
+  "skill": 110,
+  "defense": 130,
+  "evade": 95,
+  "hit": 105,
+  "sp": 60,
+  "sp_max": 60,
+  "spirits": {
+   "kiai": 1,
+   "hicchuu": 1,
+   "tekppai": 3,
+   "nekketsu": 5
+  }
+ },
+ {
+  "id": "kajitani_suzu",
+  "name": "鍛治谷 鈴",
+  "work": "kagaribi",
+  "level": 1,
+  "exp": 0,
+  "kills": 0,
+  "melee": 105,
+  "ranged": 115,
+  "skill": 110,
+  "defense": 125,
+  "evade": 100,
+  "hit": 125,
+  "sp": 70,
+  "sp_max": 70,
+  "spirits": {
+   "shuutyuu": 1,
+   "gekirei": 1,
+   "hicchuu": 3,
+   "tekppai": 5
+  }
+ },
+ {
+  "id": "iwakura_genzo",
+  "name": "岩倉 源蔵",
+  "work": "gouzan",
+  "level": 5,
+  "exp": 0,
+  "kills": 0,
+  "melee": 115,
+  "ranged": 130,
+  "skill": 120,
+  "defense": 140,
+  "evade": 80,
+  "hit": 115,
+  "sp": 55,
+  "sp_max": 55,
+  "spirits": {
+   "tekppai": 1,
+   "hicchuu": 1,
+   "sogeki": 3,
+   "kiai": 5
+  }
+ },
+ {
+  "id": "sena_wataru",
+  "name": "瀬名 航",
+  "work": "kestrel_07",
+  "level": 1,
+  "exp": 0,
+  "kills": 0,
+  "melee": 115,
+  "ranged": 125,
+  "skill": 120,
+  "defense": 115,
+  "evade": 120,
+  "hit": 130,
+  "sp": 60,
+  "sp_max": 60,
+  "spirits": {
+   "shuutyuu": 1,
+   "hirameki": 1,
+   "hicchuu": 3,
+   "nekketsu": 5
+  }
+ },
+ {
+  "id": "hozumi_tsumugi",
+  "name": "穂積 紬",
+  "work": "longbow_09",
+  "level": 1,
+  "exp": 0,
+  "kills": 0,
+  "melee": 95,
+  "ranged": 135,
+  "skill": 135,
+  "defense": 100,
+  "evade": 115,
+  "hit": 140,
+  "sp": 60,
+  "sp_max": 60,
+  "spirits": {
+   "shuutyuu": 1,
+   "sogeki": 1,
+   "hirameki": 3,
+   "hicchuu": 5
+  }
+ },
+ {
+  "id": "kashimura_renji",
+  "name": "樫村 蓮司",
+  "work": "halberd_03",
+  "level": 4,
+  "exp": 0,
+  "kills": 0,
+  "melee": 130,
+  "ranged": 110,
+  "skill": 110,
+  "defense": 105,
+  "evade": 125,
+  "hit": 115,
+  "sp": 55,
+  "sp_max": 55,
+  "spirits": {
+   "shuutyuu": 1,
+   "hirameki": 1,
+   "kiai": 4,
+   "nekketsu": 5
+  }
+ },
+ {
+  "id": "cedric_levere",
+  "name": "セドリック・ルヴェール",
+  "work": "eldmir",
+  "level": 5,
+  "exp": 0,
+  "kills": 0,
+  "melee": 135,
+  "ranged": 110,
+  "skill": 130,
+  "defense": 115,
+  "evade": 125,
+  "hit": 115,
+  "sp": 60,
+  "sp_max": 60,
+  "spirits": {
+   "shuutyuu": 1,
+   "kiai": 1,
+   "hirameki": 3,
+   "nekketsu": 5
+  }
+ },
+ {
+  "id": "iris_valen",
+  "name": "イリス・ヴァレン",
+  "work": "cordia",
+  "level": 5,
+  "exp": 0,
+  "kills": 0,
+  "melee": 100,
+  "ranged": 130,
+  "skill": 120,
+  "defense": 105,
+  "evade": 105,
+  "hit": 130,
+  "sp": 75,
+  "sp_max": 75,
+  "spirits": {
+   "hicchuu": 1,
+   "gekirei": 1,
+   "shuutyuu": 3,
+   "sogeki": 5
+  }
+ },
+ {
+  "id": "killian_ash",
+  "name": "キリアン・アッシュ",
+  "work": "ash_vein",
+  "level": 8,
+  "exp": 0,
+  "kills": 0,
+  "melee": 140,
+  "ranged": 110,
+  "skill": 140,
+  "defense": 110,
+  "evade": 140,
+  "hit": 120,
+  "sp": 55,
+  "sp_max": 55,
+  "spirits": {
+   "shuutyuu": 1,
+   "hirameki": 1,
+   "hicchuu": 1,
+   "nekketsu": 5
+  }
+ }
+]

@@ -1,0 +1,93 @@
+{
+ "default": {
+  "melee": 2,
+  "ranged": 2,
+  "skill": 2,
+  "defense": 2,
+  "evade": 2,
+  "hit": 2,
+  "sp": 3
+ },
+ "hiura_tetta": {
+  "melee": 3,
+  "ranged": 1,
+  "skill": 2,
+  "defense": 3,
+  "evade": 1,
+  "hit": 2,
+  "sp": 4
+ },
+ "kajitani_suzu": {
+  "melee": 1,
+  "ranged": 2,
+  "skill": 2,
+  "defense": 3,
+  "evade": 2,
+  "hit": 3,
+  "sp": 5
+ },
+ "iwakura_genzo": {
+  "melee": 2,
+  "ranged": 3,
+  "skill": 2,
+  "defense": 4,
+  "evade": 1,
+  "hit": 2,
+  "sp": 3
+ },
+ "sena_wataru": {
+  "melee": 2,
+  "ranged": 3,
+  "skill": 2,
+  "defense": 2,
+  "evade": 3,
+  "hit": 3,
+  "sp": 4
+ },
+ "hozumi_tsumugi": {
+  "melee": 1,
+  "ranged": 3,
+  "skill": 3,
+  "defense": 2,
+  "evade": 2,
+  "hit": 4,
+  "sp": 4
+ },
+ "kashimura_renji": {
+  "melee": 3,
+  "ranged": 2,
+  "skill": 2,
+  "defense": 2,
+  "evade": 3,
+  "hit": 2,
+  "sp": 3
+ },
+ "cedric_levere": {
+  "melee": 3,
+  "ranged": 2,
+  "skill": 3,
+  "defense": 2,
+  "evade": 3,
+  "hit": 2,
+  "sp": 4
+ },
+ "iris_valen": {
+  "melee": 1,
+  "ranged": 3,
+  "skill": 2,
+  "defense": 2,
+  "evade": 2,
+  "hit": 3,
+  "sp": 5
+ },
+ "killian_ash": {
+  "melee": 3,
+  "ranged": 2,
+  "skill": 3,
+  "defense": 2,
+  "evade": 4,
+  "hit": 2,
+  "sp": 3
+ },
+ "exp_per_level": 100
+}

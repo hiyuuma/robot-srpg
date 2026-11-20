@@ -1,0 +1,6 @@
+; Godot 4.7.2 — robot SRPG (logic-only, no main scene; UI is Phase 3)
+config_version=5
+
+[application]
+config/name="robot-srpg"
+config/features=PackedStringArray("4.7")

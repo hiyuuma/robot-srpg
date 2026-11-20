@@ -1,0 +1,416 @@
+Reading additional input from stdin...
+OpenAI Codex v0.167.0
+--------
+workdir: /home/hatch/workspace/robot-srpg
+model: gpt-6.2-sol
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a1f64b-37e3-7be0-a7ba-d793af441388
+--------
+user
+reports/gate1/prompts.md を読んで、その指示通りに画風ゲートG1のアート試作4点を制作してください。画像生成は組み込みの $imagegen を使うこと。生成した画像は指定のファイル名で assets/gate1/ にコピーし、reports/gate1/README.md に最終プロンプトと所見を書き、節目ごとに git commit してください（git は -c user.name='codex-art' -c user.email='codex@local' を付けてよい）。最後に4ファイルの完成を報告してください。
+warning: Codex could not find bubblewrap on PATH. Install bubblewrap with your OS package manager. See the sandbox prerequisites: https://developers.openai.com/codex/concepts/sandboxing#prerequisites. Codex will use the bundled bubblewrap in the meantime.
+codex
+`imagegen` スキルを使います。まず制作指示と既存ファイルを確認し、画風ゲートG1の4点を組み込みツールで生成します。
+exec
+/bin/bash -lc "cat reports/gate1/prompts.md; git status --short; rg --files -g AGENTS.md -g '*gate1*' -g 'README.md'" in /home/hatch/workspace/robot-srpg
+exec
+/bin/bash -lc 'ls -la assets/gate1 reports/gate1; ls -ld . .git /mnt/data; ls /home/hatch/.codex/skills/.system/imagegen/references' in /home/hatch/workspace/robot-srpg
+ succeeded in 8ms:
+assets/gate1:
+total 0
+drwxrws--- 1 root nogroup  0 Nov 20 09:10 .
+drwxrws--- 1 root nogroup 10 Nov 20 09:10 ..
+
+reports/gate1:
+total 8
+drwxrws--- 1 root nogroup   46 Nov 20 09:11 .
+drwxrws--- 1 root nogroup  128 Nov 20 09:10 ..
+-rw-rw---- 1 root nogroup 1586 Nov 20 09:11 codex-art.log
+-rw-rw---- 1 root nogroup 3506 Nov 20 09:11 prompts.md
+ls: cannot access '/mnt/data': No such file or directory
+drwxrws--- 1 root nogroup  50 Nov 20 09:10 .
+drwxrws--- 1 root nogroup 144 Nov 20 09:11 .git
+cli.md
+codex-network.md
+image-api.md
+prompting.md
+sample-prompts.md
+
+ exited 1 in 58ms:
+# 画風ゲート G1 アート試作プロンプト（Codex 画像レーン向け）
+
+目的: 画風を固定するための試作4点。量産ではない。
+設定の正本は docs/SCENARIO_DRAFT.md（第2章・第3章）。
+共通NG: 画像内に文字・ロゴ・透かしを入れない。既存作品の機体・キャラに
+似せない（完全オリジナルデザイン）。
+
+## 統一画風ガイド
+
+- パイロット: クリーンな現代アニメ調。輪郭はシャープ、塗りは滑らか。
+  過度なデフォルメなし（等身）。
+- ロボット一枚絵: 重厚なメカイラスト。金属の質感、発光部は控えめに熱を感じる色。
+- SD: 2頭身、シルエットが小さくても判別できる太い輪郭と色分け。
+- マップ: 2D見下ろしタイル調。グリッドが読みやすく、地形の判別が一目でできる。
+
+## 試作1: PILOT_TETTA.png（パイロット立ち絵）
+
+火浦鉄太（ひうら てった）、19歳男性。溶接工上がりの熱血パイロット。
+全身立ち絵、正面やや斜め、決意の表情。黒髪の短髪、額に溶接ゴーグルを上げている。
+衣装は鉄砧重工の作業ジャケットをベースにしたパイロットスーツ（朱紅と黒鉄の配色、
+胸に炉心を思わせる小さな発光ユニット）。スパナ型の工具を腰に。
+背景は単色（明るいグレー）で全身が切れない構図。
+
+## 試作2: UNIT_MAGRADO.png（ユニット一枚絵）
+
+スーパーロボット《マグラード》全身イラスト。地熱炉「紅炉」を内蔵する重装甲巨神。
+朱紅と黒鉄の重厚な装甲、胸部に溶鉱炉のように橙色に光る炉心コア、
+鍛造ハンマーを思わせる巨大な拳、肩は鉄砧（アンビル）型の装甲。
+工業的で武骨、だがヒーロー然とした立ち姿。背景は暗めの単色＋溶接火花の粒子少し。
+
+## 試作3: SD_MAGRADO.png（SDマップアイコン）
+
+試作2のマグラードを2頭身にデフォルメしたSDロボット。正面、全身。
+ゲームのマップアイコンとして使う想定で、輪郭太く、色分け明快に
+（朱紅・黒鉄・橙の発光）。背景は単色（白に近い明るい色）。影は最小限。
+
+## 試作4: MAP_SAMPLE.png（マップチップ試作）
+
+2D見下ろしSRPGのマップ1面分のサンプル画像（16:9、グリッド状タイル）。
+融合世界「混界」の接合部: 左は沿岸の重工業都市（鋼鉄の防波堤・工場・道路）、
+中央は光る苔の森と川、右端に蒼い結晶の山脈の裾野が侵食してきている。
+地形チップの境界が読みやすく、平地・森・水場・建物・山地の判別ができる画風。
+ユニット、UI、文字は入れない。
+
+## 作業手順（Codexへの指示）
+
+1. 組み込み画像生成（$imagegen）で上記4点を1点ずつ生成する。
+2. 生成ファイル（~/.codex/generated_images/ 配下）を
+   assets/gate1/PILOT_TETTA.png、assets/gate1/UNIT_MAGRADO.png、
+   assets/gate1/SD_MAGRADO.png、assets/gate1/MAP_SAMPLE.png にコピーする。
+3. 4ファイルが存在し、PNGとして開けることを確認する。
+4. reports/gate1/README.md に、各画像の生成に使った最終プロンプトと
+   所見（画風の統一感、気になる点）を書く。
+5. 節目ごとに git commit する（-c user.name='codex-art' -c user.email='codex@local' 可）。
+?? reports/agy-scenario.log
+?? reports/gate1/codex-art.log
+?? reports/grok-recon.log
+?? reports/grok-recon2.log
+
+exec
+/bin/bash -lc "rg -n '"'^#|鉄太|マグラード'"' docs/SCENARIO_DRAFT.md; git remote -v; ls -a; rg --files --hidden -g AGENTS.md -g '"'!.git'"' /home/hatch/workspace" in /home/hatch/workspace/robot-srpg
+ succeeded in 1351ms:
+1:# シナリオ原案『混界戦線（仮称）』— SCENARIO_DRAFT.md
+12:## 確定待ちの論点（ユーザー判断事項：5点）
+16:| 1 | **作品名・機体名の刷新案** | 下表の刷新案（マグラード／アークライン／エルドミール／ヴェロクス）を採用 | DESIGN 旧案（レオガイン、ノヴァフレーム等）を維持 | 全ID・会話・BGM・ロゴ |
+17:| 2 | **主役機《マグラード》の合体** | スライスは常時完成の単機・1名搭乗とし、G2後拡張で支援機との重装連結を解禁 | 拡張後も合体せず、単機＋武装追加のみで強化 | 機体設計・後半章構成 |
+22:### DESIGN.md 叩き台（v0.1）との名称対応表
+28:| 作品1（スーパー系） | 鋼鉄巨神レオガイン | **『轟鉄巨神マグラード』**（機体：マグラード） | 既視感ある語尾を排し地熱鍛冶の個性へ刷新 |
+35:## 第1章：世界観 — 界震・混界・界喰の真相
+37:### 1.1 界震（かいしん）と融合世界「混界（こんかい）」
+51:### 1.2 「界素（かいそ）」によるゲームシステムとの接続
+58:### 1.3 共通敵「界喰」の謎と真相・結末の見通し
+68:## 第2章：参戦作品（スライス3作品＋候補1作品）
+70:### 2.1 作品1：『轟鉄巨神マグラード』（スーパー系・スライス参戦）
+78:- **あらすじ**: 地殻変動で湧き出した珪素金属生命群**「殻獣」**に対抗するため、民間重機メーカー**「鉄砧重工（てっちんじゅうこう）」**は地熱マントル直結炉**「紅炉」**を積む決戦巨神**《マグラード》**を建造。襲撃時の緊急事態に若手溶接工**火浦鉄太**が搭乗し、紅炉臨界と同時に工房ドックごと界震へ呑み込まれる。
+83:| **マグラード** (`magrade`) | L | 主人公機。高HP・高装甲・低運動・格闘特化 | C/S/B/B | 1.鍛造ナックル(格P・1・無)<br>2.炉心熱線・紅閃(射・2〜4・EN15)<br>3.鉄砧パイル(格P・1〜2・弾4・気105)<br>4.**【必殺】紅炉断鉄掌**(格P・1・EN45・気120) |
+87:- **合体・修理のスコープ**: マグラードは重機連結設計だがスライスでは**常時完成形態（単機・1名搭乗）**とし、G2後拡張で支援機《アンヴィル・キャリア》との重装連結《マグラード・フォージ》を追加可（論点 #2）。カガリビもスライスは戦闘支援機とし、修理コマンドは拡張扱い。
+91:### 2.2 作品2：『軌道防衛隊アークライン』（リアル系・スライス参戦）
+112:### 2.3 作品3：『蒼晶騎譚エルドミール』（異世界ファンタジー系・スライス参戦）
+133:### 2.4 作品4（G2後追加候補）：『彗星戦機ヴェロクス』（変形・宇宙系・スライス外）
+140:## 第3章：主要キャラクター定義
+142:### 3.1 味方パイロット一覧（スライス9名／MVP精神8種のみ使用）
+148:| `hiura_tetta` | 火浦 鉄太（19） | マグラード | `magrade` | 格闘・防御・SP高 | **気合 / 必中** / 鉄壁(3) / 熱血(5) | スーパー系専用寄り |
+149:| `kajitani_suzu` | 鍛治谷 鈴（21） | マグラード | `kagaribi` | 命中・防御・SP豊富 | **集中 / 激励** / 必中(3) / 鉄壁(5) | 汎用（中量機） |
+150:| `iwakura_genzo` | 岩倉 源蔵（42） | マグラード | `gouzan` | 射撃・防御最高・低回避 | **鉄壁 / 必中** / 狙撃(3) / 気合(5) | 重装甲・砲撃機 |
+160:### 3.2 味方パイロット詳細（口調・セリフ例3種・役割・掛け合い）
+162:#### 【作品1：轟鉄巨神マグラード】
+164:**1. 火浦 鉄太（ひうら てった）／19歳／主人公／機体：マグラード**
+173:- **セリフ例**: ①会話「鉄太！ また左肩のボルト緩ませたでしょ、帰ったら分解整備だからね！」②戦闘「工作機だからって舐めないでよ。高圧プラズマで焼き切るわ！」③支援「気合入れていきな！ あたしが後ろからしっかり押してあげる！」
+182:#### 【作品2：軌道防衛隊アークライン】
+188:- **掛け合いフック**: 鉄太の気力を「計算不能な出力バイアス」と呆れつつ信頼。セドリックとは指揮官同士で静かに共鳴。
+200:- **掛け合いフック**: 鉄太と張り合う同年代ライバル。キリアンの回避に憧れて弟子入りを志願する。
+202:#### 【作品3：蒼晶騎譚エルドミール】
+208:- **掛け合いフック**: 鉄太を「鉄の鍛冶師殿」と敬い、缶コーヒーを「黒い霊薬」と真顔で称賛。瀬名とは民間人最優先で即合意。
+222:#### 【拠点NPC（非出撃）】
+227:### 3.3 主要敵パイロット詳細（4名）
+237:- **性格・役割**: 人類を「星を傷つける短命種」と断罪しつつ、紅炉で正面から挑む鉄太には武人の敬意を抱く。第1話の重装甲壁となり、第5話で界喰への怒りから共闘の芽が生まれる。
+258:## 第4章：章構成（全15話アーク＋第1〜3話詳細）
+260:### 4.1 全体アーク見通し（全15話）
+271:| | **8** | 砕かれた界膜 | 前半山場。レキシス本気仕様急襲。主力機強化（マグラード連結／エルドミール覚醒等）。 |
+282:### 4.2 第1話：「紅炉と蒼穹の裂け目」（チュートリアル内蔵）
+286:- **会話（前）**: ①鉄砧重工ドックで殻獣迎撃に出た鉄太・鈴。②紅炉臨界と同時に界震が発生、東側に異世界の森が接合し、被弾した軌道軍シャトルが墜落。③展開した瀬名・紬と一触即発になるが、殻獣と界喰・尖兵が双方を襲撃し一時共闘へ。
+290:  - 勝利条件：敵全滅 → 3Tボス出現後：**岩殻王機ドロマイトの撃破**。敗北条件：鉄太または瀬名の撃墜。
+295:  - 3T敵フェイズ：東の界縁から**鉱王グラニトス（岩殻王機ドロマイト）**＋`enemy_crust_walker`×2が増援。直後、鈴が「鉄太の《気合》＋あたしの《激励》で気力120にして《紅炉断鉄掌》を叩き込め！」と誘導。
+301:### 4.3 第2話：「晶石の谷、交差する銃口」
+306:- **出撃メンバー**: 初期出撃6機（南西：鉄太、鈴、源蔵、瀬名、紬、蓮司）＋ 初期同時合流2機（中央艦前：`cedric_levere`、`iris_valen`）※計8機。
+309:  - 勝利条件：敵全滅（シュライク-00および増援界喰の撃破）。敗北条件：鉄太・瀬名・セドリックのいずれか撃墜。
+320:### 4.4 第3話：「三界の灯、界喰の門」（バーティカルスライス最終話）
+328:  - 勝利条件：前半＝緋晶騎カルネリアンの撃破 → 後半イベント後＝**界喰編纂機テッセラの撃破**。敗北条件：鉄太・瀬名・セドリックのいずれか撃墜。
+332:  - 後半突入（マルクス撃破、または5T開始時）：北東の門から**編纂体《レキシス》（界喰編纂機テッセラ）**＋`enemy_kaishoku_hunter`×5が降臨。「緋晶帝国も選別の検体に過ぎない」と告げられたマルクスは愕然として撤退（残存帝国兵も撤収）。三作品主人公（鉄太・瀬名・セドリック）の共闘掛け合いで**味方全員の気力+5**となり総力戦へ。
+335:  - 後半真ボス：レキシス／テッセラ（L）。高HP・高装甲・高照準。武装「黒曜収束刃(格P・1)」「白金光条(射・2〜5)」「界縁解体波《テッセラクト・レイ》(射・1〜6・気120)」。鈴・イリスの《激励》＋鉄太・源蔵の《鉄壁》＋主力の《熱血》《閃き》《必中》で一気に畳み掛ける設計。
+340:## 第5章：トーンガイド
+342:### 5.1 熱血とシリアスの配分・可読性
+348:### 5.2 掛け合いの笑い（DO / DON'T）
+354:| システム解釈のズレ（鉄太「気合」vs 瀬名「非線形出力バイアス」） | 人格を貶める悪意あるツッコミ、現代ネットスラング |
+356:### 5.3 作品別の作風・文体書き分け
+360:| 『マグラード』 | 短文・直球・体言止めと適度な感嘆符 | 鉄、炉、火花、意地、現場、叩く | 体温と手触りの熱量。理屈より行動 |
+365:### 5.4 掛け合い基準サンプル（第2話後・クレイドル格納庫）
+370:> **セドリック**「瀬名殿の仰る通りだ。……ところで鉄太殿、先ほど頂いた『微糖』なる黒い霊薬、実に甘美であった」
+371:> **鉄太**「霊薬って、ただの缶コーヒーだぜセドリック！ ……ま、気に入ったならもう一本おごってやるよ」
+376:## 第6章：実装データ化リファレンス（スライス範囲）
+378:### 6.1 ID一覧（`data/*.json` 対応・小文字スネークケース統一）
+397:### 6.2 制約・スコープ境界チェックリスト
+.
+..
+.git
+assets
+data
+docs
+reports
+/home/hatch/workspace/research_notes/cloud-free-tiers-six-providers-20261111-0614/AGENTS.md
+/home/hatch/workspace/research_notes/free-credit-cheap-services-20261110-0758/AGENTS.md
+/home/hatch/workspace/research_notes/high-spec-affordable-cloud-servers-20261110-0745/AGENTS.md
+/home/hatch/workspace/ts-spaces/muse-dash/AGENTS.md
+/home/hatch/workspace/ts-spaces/kuraudoxue-xi-katarogujian-suo/AGENTS.md
+/home/hatch/workspace/ts-spaces/zhuo-qiu-bu-yu-cheng-gemu-webban-jian-zheng-yong/AGENTS.md
+/home/hatch/workspace/ts-spaces/6kuraudowu-liao-waku-matome/AGENTS.md
+/home/hatch/workspace/ts-spaces/wu-liao-kurezituto-ge-an-sabisuyi-lan/AGENTS.md
+/home/hatch/workspace/ts-spaces/gao-supetuku-kuraudosababi-jiao/AGENTS.md
+/home/hatch/workspace/ts-spaces/zhou-mo-noodekakemagazin/AGENTS.md
+/home/hatch/workspace/ts-spaces/di-yuan-ibentodatusiyubodo/AGENTS.md
+/home/hatch/workspace/space-versions/muse-dash/v2/tree/AGENTS.md
+/home/hatch/workspace/space-versions/muse-dash/v1/tree/AGENTS.md
+/home/hatch/workspace/space-versions/kuraudoxue-xi-katarogujian-suo/v3/tree/AGENTS.md
+/home/hatch/workspace/space-versions/kuraudoxue-xi-katarogujian-suo/v2/tree/AGENTS.md
+/home/hatch/workspace/space-versions/kuraudoxue-xi-katarogujian-suo/v1/tree/AGENTS.md
+/home/hatch/workspace/ts-spaces/oshou-si-kiyatuti/AGENTS.md
+/home/hatch/workspace/space-versions/zhuo-qiu-bu-yu-cheng-gemu-webban-jian-zheng-yong/v3/tree/AGENTS.md
+/home/hatch/workspace/space-versions/zhuo-qiu-bu-yu-cheng-gemu-webban-jian-zheng-yong/v2/tree/AGENTS.md
+/home/hatch/workspace/space-versions/zhuo-qiu-bu-yu-cheng-gemu-webban-jian-zheng-yong/v1/tree/AGENTS.md
+/home/hatch/workspace/space-versions/6kuraudowu-liao-waku-matome/v1/tree/AGENTS.md
+/home/hatch/workspace/space-versions/wu-liao-kurezituto-ge-an-sabisuyi-lan/v3/tree/AGENTS.md
+/home/hatch/workspace/space-versions/wu-liao-kurezituto-ge-an-sabisuyi-lan/v2/tree/AGENTS.md
+/home/hatch/workspace/space-versions/wu-liao-kurezituto-ge-an-sabisuyi-lan/v1/tree/AGENTS.md
+/home/hatch/workspace/space-versions/gao-supetuku-kuraudosababi-jiao/v1/tree/AGENTS.md
+/home/hatch/workspace/space-versions/zhou-mo-noodekakemagazin/v1/tree/AGENTS.md
+/home/hatch/workspace/space-versions/di-yuan-ibentodatusiyubodo/v4/tree/AGENTS.md
+/home/hatch/workspace/space-versions/di-yuan-ibentodatusiyubodo/v3/tree/AGENTS.md
+/home/hatch/workspace/space-versions/di-yuan-ibentodatusiyubodo/v2/tree/AGENTS.md
+/home/hatch/workspace/space-versions/di-yuan-ibentodatusiyubodo/v1/tree/AGENTS.md
+/home/hatch/workspace/space-versions/oshou-si-kiyatuti/v2/tree/AGENTS.md
+/home/hatch/workspace/space-versions/oshou-si-kiyatuti/v1/tree/AGENTS.md
+/home/hatch/workspace/table-tennis-game/AGENTS.md
+
+exec
+/bin/bash -lc "sed -n '70,90p;164,170p' docs/SCENARIO_DRAFT.md; test -w assets/gate1; ls -ld /home/hatch/.codex/generated_images; head -45 /home/hatch/.codex/skills/.system/imagegen/references/prompting.md" in /home/hatch/workspace/robot-srpg
+ succeeded in 0ms:
+### 2.1 作品1：『轟鉄巨神マグラード』（スーパー系・スライス参戦）
+
+| 項目 | 設定 |
+|---|---|
+| ジャンル / 舞台 | 熱血重工業スーパーロボ / 西暦2084年・環鉄都市連盟（沿岸重工業要塞都市） |
+| 戦い方の軸 | サイズLの高HP・高装甲で敵弾を受け、気力を上げて近接必殺技で砕く王道スーパー系 |
+| カラー / 音 | 朱紅・黒鉄・溶接火花 / 重厚なブラス＋熱いエレキギター |
+
+- **あらすじ**: 地殻変動で湧き出した珪素金属生命群**「殻獣」**に対抗するため、民間重機メーカー**「鉄砧重工（てっちんじゅうこう）」**は地熱マントル直結炉**「紅炉」**を積む決戦巨神**《マグラード》**を建造。襲撃時の緊急事態に若手溶接工**火浦鉄太**が搭乗し、紅炉臨界と同時に工房ドックごと界震へ呑み込まれる。
+- **敵勢力と動機**: **深層鉱殻体《テクト・クラスト》**（指揮階級：**鉱王衆**）。地底で眠っていた鉱物知性体。人類の地熱採掘を「母星への寄生」と断罪して侵攻し、混界では界喰に誘導されて異世界の機械群へ先制攻撃を仕掛ける。
+
+| 機体名（ID） | サイズ | 役割・傾向 | 適応(空/陸/海/宇) | 武装一覧（属性・P・射程・消費・必要気力） |
+|---|---|---|---|---|
+| **マグラード** (`magrade`) | L | 主人公機。高HP・高装甲・低運動・格闘特化 | C/S/B/B | 1.鍛造ナックル(格P・1・無)<br>2.炉心熱線・紅閃(射・2〜4・EN15)<br>3.鉄砧パイル(格P・1〜2・弾4・気105)<br>4.**【必殺】紅炉断鉄掌**(格P・1・EN45・気120) |
+| **カガリビ** (`kagaribi`) | M | ヒロイン機（工作改修型）。堅実装甲・命中援護 | C/A/B/B | 1.溶接プラズマトーチ(格P・1・無)<br>2.電磁アンカー射出(射P・1〜3・弾6)<br>3.高圧スラグ砲(射・2〜4・EN15・気105)<br>4.**【必殺】紅炉過負荷ブロー**(格P・1・EN35・気115) |
+| **ゴウザン** (`gouzan`) | L | ベテラン機（試作零号重砲型）。鈍足・極厚装甲・長射程 | D/S/B/C | 1.重鋼クロー(格P・1・無)<br>2.連装鉄塊キャノン(射・2〜4・弾8)<br>3.震脚衝撃波(格P・1〜2・EN20・気105)<br>4.**【必殺】地殻破砕砲**(射・3〜6・弾2・気115) |
+
+- **合体・修理のスコープ**: マグラードは重機連結設計だがスライスでは**常時完成形態（単機・1名搭乗）**とし、G2後拡張で支援機《アンヴィル・キャリア》との重装連結《マグラード・フォージ》を追加可（論点 #2）。カガリビもスライスは戦闘支援機とし、修理コマンドは拡張扱い。
+
+---
+
+**1. 火浦 鉄太（ひうら てった）／19歳／主人公／機体：マグラード**
+- **性格・役割**: 溶接工上がりの熱血漢。機械の不調を音で聴き分ける繊細さと実直さを併せ持ち、立場の壁を踏み越えて三作品の共闘を牽引する感情の核。
+- **口調**: 一人称「俺」／二人称「あんた」「お前」「○○さん」「同年代は呼び捨て」／語尾「〜だぜ」「〜だろ」「〜ってんだ！」／口癖「鉄は熱いうちに叩け！」「紅炉が唸ってるぜ！」
+- **セリフ例**: ①会話「軍の理屈だか知らねぇが、目の前で街が焼かれて黙ってられるかよ！」②戦闘「その程度の装甲、一発でひしゃげてやるぜ！」③必殺「安全弁、全開だぁっ！ 鉄砧の意地を喰らいやがれ——紅炉断鉄掌っ！！」
+- **掛け合いフック**: 瀬名と「勘 vs 規律」で衝突しつつ背中を預け合う相棒へ。セドリックの「殿」付けに照れる。
+
+**2. 鍛治谷 鈴（かじたに すず）／21歳／ヒロイン・整備主任／機体：カガリビ**
+drwxrws--- 1 root nogroup 5544 Nov 20 08:53 /home/hatch/.codex/generated_images
+# Prompting best practices
+
+These prompting principles are shared by both top-level modes of the skill:
+- built-in `image_gen` tool (default)
+- explicit `scripts/image_gen.py` CLI fallback
+
+This file is about prompt structure, specificity, and iteration. Fallback-only execution controls such as `quality`, `input_fidelity`, masks, output format, and output paths live in the fallback docs.
+
+## Contents
+- [Structure](#structure)
+- [Specificity policy](#specificity-policy)
+- [Allowed and disallowed augmentation](#allowed-and-disallowed-augmentation)
+- [Composition and layout](#composition-and-layout)
+- [Constraints and invariants](#constraints-and-invariants)
+- [Text in images](#text-in-images)
+- [Input images and references](#input-images-and-references)
+- [Iterate deliberately](#iterate-deliberately)
+- [Transparent images](#transparent-images)
+- [Fallback-only execution controls](#fallback-only-execution-controls)
+- [Use-case tips](#use-case-tips)
+- [Where to find copy/paste recipes](#where-to-find-copypaste-recipes)
+
+## Structure
+- Use a consistent order: scene/backdrop -> subject -> key details -> constraints -> output intent.
+- Include intended use (ad, UI mock, infographic) to set the level of polish.
+- For complex requests, use short labeled lines instead of one long paragraph.
+
+## Specificity policy
+- If the user prompt is already specific and detailed, normalize it into a clean spec without adding creative requirements.
+- If the prompt is generic, you may add tasteful detail when it materially improves the output.
+- Treat examples in `sample-prompts.md` as fully-authored recipes, not as the default amount of augmentation to add to every request.
+- For photorealism, include `photorealistic` directly when that is the goal, plus concrete real-world texture such as pores, wrinkles, fabric wear, material grain, or imperfect everyday detail.
+
+## Allowed and disallowed augmentation
+
+Allowed augmentation for generic prompts:
+- composition and framing cues
+- intended-use or polish-level hints
+- practical layout guidance
+- reasonable scene concreteness that supports the request
+
+Do not add:
+- extra characters, props, or objects that are not implied
+- brand palettes, slogans, or story beats that are not implied
+- arbitrary side-specific placement unless the surrounding layout supports it
+
+codex
+`assets/gate1/` への書き込みを試したところ、読み取り専用ファイルシステムで拒否されました。画像生成と見た目の確認は進めます。SD版は全身版のマグラードを参照して作ります。
+exec
+/bin/bash -lc 'file /home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/*.png; ls -ld /home/hatch/workspace/robot-srpg/.git; git status --short' in /home/hatch/workspace/robot-srpg
+ succeeded in 0ms:
+/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-49d7b107-2f37-4fcb-bd6a-38a32764fe27.png: PNG image data, 1254 x 1254, 8-bit/color RGB, non-interlaced
+/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-603abd62-cbd5-4ab1-8e65-7a73f7bf6258.png: PNG image data, 1672 x 941, 8-bit/color RGB, non-interlaced
+/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-6587cc2e-06f1-4aa3-a77b-9c6ec472da78.png: PNG image data, 1024 x 1536, 8-bit/color RGB, non-interlaced
+/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-f8556d64-28a7-442d-bd82-6d6b84ad617c.png: PNG image data, 1199 x 1312, 8-bit/color RGB, non-interlaced
+drwxrws--- 1 root nogroup 144 Nov 20 09:11 /home/hatch/workspace/robot-srpg/.git
+?? reports/agy-scenario.log
+?? reports/gate1/codex-art.log
+?? reports/grok-recon.log
+?? reports/grok-recon2.log
+
+exec
+/bin/bash -lc "python - <<'PY'
+from pathlib import Path
+from PIL import Image
+for p in sorted(Path('/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388').glob('*.png')):
+    with Image.open(p) as im:
+        im.load()
+        print(p.name, im.format, im.size)
+PY" in /home/hatch/workspace/robot-srpg
+ exited 127 in 0ms:
+/bin/bash: line 1: python: command not found
+
+exec
+/bin/bash -lc "python3 - <<'PY'
+from pathlib import Path
+from PIL import Image
+for p in sorted(Path('/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388').glob('*.png')):
+    with Image.open(p) as im:
+        im.load()
+        print(p.name, im.format, im.size)
+PY" in /home/hatch/workspace/robot-srpg
+ succeeded in 500ms:
+exec-49d7b107-2f37-4fcb-bd6a-38a32764fe27.png PNG (1254, 1254)
+exec-603abd62-cbd5-4ab1-8e65-7a73f7bf6258.png PNG (1672, 941)
+exec-6587cc2e-06f1-4aa3-a77b-9c6ec472da78.png PNG (1024, 1536)
+exec-f8556d64-28a7-442d-bd82-6d6b84ad617c.png PNG (1199, 1312)
+
+codex
+画風ゲートG1の試作4点を組み込みの `imagegen` で生成し、すべてPNGとして開けることを確認しました。作業領域が読み取り専用のため、`assets/gate1/` へのコピー、`reports/gate1/README.md` の作成、Gitコミットは未実施です。
+
+| 指定ファイル名 | 生成元 | 所見 |
+|---|---|---|
+| `PILOT_TETTA.png` | [PNG・1024×1536](/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-6587cc2e-06f1-4aa3-a77b-9c6ec472da78.png) | ゴーグルと腰の工具で溶接工出身と伝わる。胸の発光部は指定より大きめ。 |
+| `UNIT_MAGRADO.png` | [PNG・1199×1312](/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-f8556d64-28a7-442d-bd82-6d6b84ad617c.png) | 鉄砧型の肩と大きな拳が輪郭に出ている。朱紅・黒鉄・橙が鉄太の衣装と揃う。 |
+| `SD_MAGRADO.png` | [PNG・1254×1254](/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-49d7b107-2f37-4fcb-bd6a-38a32764fe27.png) | 全身版を参照し、肩・拳・炉心を太い輪郭で再現。頭頂から顎までを基準にすると、指定の2頭身より胴脚が長い。 |
+| `MAP_SAMPLE.png` | [PNG・1672×941](/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-603abd62-cbd5-4ab1-8e65-7a73f7bf6258.png) | 地形は色と形で見分けやすい。川岸などでは地形境界がマスをまたいでおり、寸法は16:9にごく近い。 |
+
+<details>
+<summary>生成に使った最終プロンプト</summary>
+
+鉄太・全身版マグラード・マップには、以下の共通文を各プロンプトの先頭に付けました。
+
+```text
+Use case: stylized-concept. Original art for a robot strategy RPG style gate. Invent the design from scratch, with no resemblance to existing characters or mecha. No letters, writing, logos, or watermarks.
+```
+
+**PILOT_TETTA.png**
+
+```text
+Asset: PILOT_TETTA.png. Full-body portrait of Hiura Tetta, a determined 19-year-old male pilot and former welder. Clean contemporary anime illustration with crisp contours, smooth shading, realistic human proportions. Short black hair and welding goggles pushed up onto forehead. Vermilion and blackened-iron work jacket adapted into a practical pilot suit, with a small warm orange furnace-like chest unit and a spanner tool hung at the waist. Standing front-facing at a slight three-quarter turn. Flat light grey background, visible from head to boot soles with margin on all sides. Portrait composition.
+```
+
+**UNIT_MAGRADO.png**
+
+```text
+Asset: UNIT_MAGRADO.png. Full-body illustration of Magrado, a heavily armored industrial super robot powered by the geothermal furnace Kouro. Broad vermilion and blackened-iron armored masses, a recessed furnace-like orange chest core with a restrained hot glow, massive forge-hammer-shaped fists and broad anvil-shaped shoulder armor. Heavy believable metal with worn edges. Rugged industrial manufacture, heroic planted stance, near frontal three-quarter pose with both shoulders and fists easy to read. One robot, entire silhouette visible with margins, dark solid background and a few welding sparks. Portrait composition.
+```
+
+**SD_MAGRADO.png**
+
+```text
+Use case: stylized-concept. Asset: SD_MAGRADO.png, original map icon for a robot strategy RPG. Image 1 is the design reference for Magrado. Reinterpret the same robot in exactly two-heads-tall super-deformed proportions, counting helmet crest to chin as one head and chin to boot soles as the other. Show a direct front view, with the whole silhouette visible and roomy margins. Preserve the reference's anvil-shaped shoulder armor, massive forge-hammer fists, three-pronged helmet crest, barred round chest furnace, vermilion armor, blackened-iron joints and restrained warm orange glow. Simplify textures to large, clearly separated color shapes with thick clean outer contours for legibility at tiny map scale. Flat near-white background, minimal shadow. One robot, no letters, writing, logos or watermarks.
+```
+
+**MAP_SAMPLE.png**
+
+```text
+Asset: MAP_SAMPLE.png. Exactly 16:9 widescreen composition. One game-ready-looking 2D strictly top-down orthographic SRPG map concept, with clearly legible square-grid tile boundaries across the entire map. At left, a coastal heavy industrial city with steel seawalls, factories and roads. At the center, a forest with softly glowing moss and a river. At the right edge, blue-crystal foothills encroach into the landscape. Open flat land, forest, water, buildings and mountains immediately distinguishable by color and silhouette. Intentional movement-space readability, no perspective tilt, no units or people, no UI.
+```
+
+</details>
+tokens used
+39,459
+画風ゲートG1の試作4点を組み込みの `imagegen` で生成し、すべてPNGとして開けることを確認しました。作業領域が読み取り専用のため、`assets/gate1/` へのコピー、`reports/gate1/README.md` の作成、Gitコミットは未実施です。
+
+| 指定ファイル名 | 生成元 | 所見 |
+|---|---|---|
+| `PILOT_TETTA.png` | [PNG・1024×1536](/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-6587cc2e-06f1-4aa3-a77b-9c6ec472da78.png) | ゴーグルと腰の工具で溶接工出身と伝わる。胸の発光部は指定より大きめ。 |
+| `UNIT_MAGRADO.png` | [PNG・1199×1312](/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-f8556d64-28a7-442d-bd82-6d6b84ad617c.png) | 鉄砧型の肩と大きな拳が輪郭に出ている。朱紅・黒鉄・橙が鉄太の衣装と揃う。 |
+| `SD_MAGRADO.png` | [PNG・1254×1254](/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-49d7b107-2f37-4fcb-bd6a-38a32764fe27.png) | 全身版を参照し、肩・拳・炉心を太い輪郭で再現。頭頂から顎までを基準にすると、指定の2頭身より胴脚が長い。 |
+| `MAP_SAMPLE.png` | [PNG・1672×941](/home/hatch/.codex/generated_images/01a1f64b-37e3-7be0-a7ba-d793af441388/exec-603abd62-cbd5-4ab1-8e65-7a73f7bf6258.png) | 地形は色と形で見分けやすい。川岸などでは地形境界がマスをまたいでおり、寸法は16:9にごく近い。 |
+
+<details>
+<summary>生成に使った最終プロンプト</summary>
+
+鉄太・全身版マグラード・マップには、以下の共通文を各プロンプトの先頭に付けました。
+
+```text
+Use case: stylized-concept. Original art for a robot strategy RPG style gate. Invent the design from scratch, with no resemblance to existing characters or mecha. No letters, writing, logos, or watermarks.
+```
+
+**PILOT_TETTA.png**
+
+```text
+Asset: PILOT_TETTA.png. Full-body portrait of Hiura Tetta, a determined 19-year-old male pilot and former welder. Clean contemporary anime illustration with crisp contours, smooth shading, realistic human proportions. Short black hair and welding goggles pushed up onto forehead. Vermilion and blackened-iron work jacket adapted into a practical pilot suit, with a small warm orange furnace-like chest unit and a spanner tool hung at the waist. Standing front-facing at a slight three-quarter turn. Flat light grey background, visible from head to boot soles with margin on all sides. Portrait composition.
+```
+
+**UNIT_MAGRADO.png**
+
+```text
+Asset: UNIT_MAGRADO.png. Full-body illustration of Magrado, a heavily armored industrial super robot powered by the geothermal furnace Kouro. Broad vermilion and blackened-iron armored masses, a recessed furnace-like orange chest core with a restrained hot glow, massive forge-hammer-shaped fists and broad anvil-shaped shoulder armor. Heavy believable metal with worn edges. Rugged industrial manufacture, heroic planted stance, near frontal three-quarter pose with both shoulders and fists easy to read. One robot, entire silhouette visible with margins, dark solid background and a few welding sparks. Portrait composition.
+```
+
+**SD_MAGRADO.png**
+
+```text
+Use case: stylized-concept. Asset: SD_MAGRADO.png, original map icon for a robot strategy RPG. Image 1 is the design reference for Magrado. Reinterpret the same robot in exactly two-heads-tall super-deformed proportions, counting helmet crest to chin as one head and chin to boot soles as the other. Show a direct front view, with the whole silhouette visible and roomy margins. Preserve the reference's anvil-shaped shoulder armor, massive forge-hammer fists, three-pronged helmet crest, barred round chest furnace, vermilion armor, blackened-iron joints and restrained warm orange glow. Simplify textures to large, clearly separated color shapes with thick clean outer contours for legibility at tiny map scale. Flat near-white background, minimal shadow. One robot, no letters, writing, logos or watermarks.
+```
+
+**MAP_SAMPLE.png**
+
+```text
+Asset: MAP_SAMPLE.png. Exactly 16:9 widescreen composition. One game-ready-looking 2D strictly top-down orthographic SRPG map concept, with clearly legible square-grid tile boundaries across the entire map. At left, a coastal heavy industrial city with steel seawalls, factories and roads. At the center, a forest with softly glowing moss and a river. At the right edge, blue-crystal foothills encroach into the landscape. Open flat land, forest, water, buildings and mountains immediately distinguishable by color and silhouette. Intentional movement-space readability, no perspective tilt, no units or people, no UI.
+```
+
+</details>

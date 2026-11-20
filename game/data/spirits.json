@@ -1,0 +1,83 @@
+[
+ {
+  "id": "shuutyuu",
+  "name": "集中",
+  "cost": 15,
+  "target": "self",
+  "duration": "turn",
+  "effect": {
+   "hit": 30,
+   "evade": 30
+  }
+ },
+ {
+  "id": "hirameki",
+  "name": "閃き",
+  "cost": 10,
+  "target": "self",
+  "duration": "once",
+  "effect": {
+   "perfect_evade": 1
+  }
+ },
+ {
+  "id": "hicchuu",
+  "name": "必中",
+  "cost": 15,
+  "target": "self",
+  "duration": "once",
+  "effect": {
+   "sure_hit": 1
+  }
+ },
+ {
+  "id": "tekppai",
+  "name": "鉄壁",
+  "cost": 20,
+  "target": "self",
+  "duration": "turn",
+  "effect": {
+   "guard": 0.25
+  }
+ },
+ {
+  "id": "kiai",
+  "name": "気合",
+  "cost": 20,
+  "target": "self",
+  "duration": "instant",
+  "effect": {
+   "morale": 10
+  }
+ },
+ {
+  "id": "nekketsu",
+  "name": "熱血",
+  "cost": 25,
+  "target": "self",
+  "duration": "once",
+  "effect": {
+   "dmg_mult": 2.0
+  }
+ },
+ {
+  "id": "sogeki",
+  "name": "狙撃",
+  "cost": 15,
+  "target": "self",
+  "duration": "once",
+  "effect": {
+   "range_plus": 2
+  }
+ },
+ {
+  "id": "gekirei",
+  "name": "激励",
+  "cost": 25,
+  "target": "ally",
+  "duration": "instant",
+  "effect": {
+   "morale": 10
+  }
+ }
+]

@@ -1,0 +1,24 @@
+{
+ "max_stage": 10,
+ "params": {
+  "hp": {
+   "base": 2000
+  },
+  "en": {
+   "base": 1500
+  },
+  "armor": {
+   "base": 1800
+  },
+  "mobility": {
+   "base": 1800
+  },
+  "aim": {
+   "base": 1500
+  },
+  "weapon": {
+   "base": 2500,
+   "note": "+5% attack power per stage to all weapons"
+  }
+ }
+}

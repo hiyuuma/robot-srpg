@@ -1,0 +1,18 @@
+{
+  "id": "map_01", "name": "紅炉と蒼穹の裂け目",
+  "legend": {".": "plain", "r": "road", "F": "factory", "f": "forest", "b": "bridge", "s": "sea", "m": "mountain", "X": "rock"},
+  "rows": [
+    "ffffffffffffff",
+    "ff..ffffffffff",
+    "ff...rrr..ffff",
+    "FF...r.r...fff",
+    "FFb..r.r...ff.",
+    "FFb..r.r......",
+    "FFb..b.b....mm",
+    "rrb..b.b....mm",
+    "ssb..b.b...mmm",
+    "ssssssssssssss"
+  ],
+  "win": {"type": "defeat_unit", "unit": "boss"},
+  "lose": {"type": "units_dead", "pilots": ["hiura_tetta", "sena_wataru"]}
+}

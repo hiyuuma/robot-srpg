@@ -1,0 +1,695 @@
+[
+ {
+  "id": "magrade",
+  "name": "マグラード",
+  "size": "L",
+  "hp": 9800,
+  "en": 180,
+  "armor": 1600,
+  "mobility": 90,
+  "aim": 110,
+  "move": 4,
+  "ratings": {
+   "air": "C",
+   "land": "S",
+   "sea": "B",
+   "space": "B"
+  },
+  "repair": 9000,
+  "fund": 1200,
+  "morale_init": 100,
+  "weapons": [
+   "w_magrade_1",
+   "w_magrade_2",
+   "w_magrade_3",
+   "w_magrade_4"
+  ]
+ },
+ {
+  "id": "kagaribi",
+  "name": "カガリビ",
+  "size": "M",
+  "hp": 8200,
+  "en": 160,
+  "armor": 1200,
+  "mobility": 110,
+  "aim": 125,
+  "move": 5,
+  "ratings": {
+   "air": "C",
+   "land": "A",
+   "sea": "B",
+   "space": "B"
+  },
+  "repair": 7000,
+  "fund": 1000,
+  "morale_init": 100,
+  "weapons": [
+   "w_kagaribi_1",
+   "w_kagaribi_2",
+   "w_kagaribi_3",
+   "w_kagaribi_4"
+  ]
+ },
+ {
+  "id": "gouzan",
+  "name": "ゴウザン",
+  "size": "L",
+  "hp": 10500,
+  "en": 140,
+  "armor": 1900,
+  "mobility": 70,
+  "aim": 105,
+  "move": 3,
+  "ratings": {
+   "air": "D",
+   "land": "S",
+   "sea": "B",
+   "space": "C"
+  },
+  "repair": 10000,
+  "fund": 1300,
+  "morale_init": 100,
+  "weapons": [
+   "w_gouzan_1",
+   "w_gouzan_2",
+   "w_gouzan_3",
+   "w_gouzan_4"
+  ]
+ },
+ {
+  "id": "kestrel_07",
+  "name": "ケストレル-07",
+  "size": "M",
+  "hp": 7800,
+  "en": 170,
+  "armor": 1100,
+  "mobility": 135,
+  "aim": 140,
+  "move": 6,
+  "ratings": {
+   "air": "B",
+   "land": "A",
+   "sea": "C",
+   "space": "S"
+  },
+  "repair": 6500,
+  "fund": 1100,
+  "morale_init": 100,
+  "weapons": [
+   "w_kestrel_07_1",
+   "w_kestrel_07_2",
+   "w_kestrel_07_3",
+   "w_kestrel_07_4"
+  ]
+ },
+ {
+  "id": "longbow_09",
+  "name": "ロングボウ-09",
+  "size": "M",
+  "hp": 7000,
+  "en": 160,
+  "armor": 900,
+  "mobility": 130,
+  "aim": 150,
+  "move": 6,
+  "ratings": {
+   "air": "B",
+   "land": "A",
+   "sea": "C",
+   "space": "S"
+  },
+  "repair": 6000,
+  "fund": 1100,
+  "morale_init": 100,
+  "weapons": [
+   "w_longbow_09_1",
+   "w_longbow_09_2",
+   "w_longbow_09_3",
+   "w_longbow_09_4"
+  ]
+ },
+ {
+  "id": "halberd_03",
+  "name": "ハルバード-03",
+  "size": "M",
+  "hp": 7600,
+  "en": 150,
+  "armor": 1150,
+  "mobility": 130,
+  "aim": 125,
+  "move": 6,
+  "ratings": {
+   "air": "B",
+   "land": "A",
+   "sea": "C",
+   "space": "A"
+  },
+  "repair": 6000,
+  "fund": 1000,
+  "morale_init": 100,
+  "weapons": [
+   "w_halberd_03_1",
+   "w_halberd_03_2",
+   "w_halberd_03_3",
+   "w_halberd_03_4"
+  ]
+ },
+ {
+  "id": "eldmir",
+  "name": "エルドミール",
+  "size": "M",
+  "hp": 7400,
+  "en": 180,
+  "armor": 1050,
+  "mobility": 145,
+  "aim": 135,
+  "move": 6,
+  "ratings": {
+   "air": "A",
+   "land": "S",
+   "sea": "B",
+   "space": "B"
+  },
+  "repair": 6500,
+  "fund": 1150,
+  "morale_init": 100,
+  "weapons": [
+   "w_eldmir_1",
+   "w_eldmir_2",
+   "w_eldmir_3",
+   "w_eldmir_4"
+  ]
+ },
+ {
+  "id": "cordia",
+  "name": "コルディア",
+  "size": "M",
+  "hp": 7200,
+  "en": 210,
+  "armor": 1000,
+  "mobility": 125,
+  "aim": 135,
+  "move": 5,
+  "ratings": {
+   "air": "A",
+   "land": "A",
+   "sea": "B",
+   "space": "B"
+  },
+  "repair": 6500,
+  "fund": 1100,
+  "morale_init": 100,
+  "weapons": [
+   "w_cordia_1",
+   "w_cordia_2",
+   "w_cordia_3",
+   "w_cordia_4"
+  ]
+ },
+ {
+  "id": "ash_vein",
+  "name": "アッシュ・ヴェイン",
+  "size": "S",
+  "hp": 6400,
+  "en": 160,
+  "armor": 800,
+  "mobility": 170,
+  "aim": 145,
+  "move": 7,
+  "ratings": {
+   "air": "A",
+   "land": "S",
+   "sea": "B",
+   "space": "B"
+  },
+  "repair": 8000,
+  "fund": 1400,
+  "morale_init": 100,
+  "weapons": [
+   "w_ash_vein_1",
+   "w_ash_vein_2",
+   "w_ash_vein_3",
+   "w_ash_vein_4"
+  ]
+ },
+ {
+  "id": "enemy_crust_walker",
+  "name": "殻獣・岩歩兵",
+  "size": "M",
+  "hp": 5200,
+  "en": 100,
+  "armor": 1100,
+  "mobility": 80,
+  "aim": 90,
+  "move": 3,
+  "ratings": {
+   "air": "D",
+   "land": "S",
+   "sea": "A",
+   "space": "D"
+  },
+  "repair": 4160,
+  "fund": 600,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_crust_walker_1",
+   "w_enemy_crust_walker_2"
+  ],
+  "boss": false,
+  "pilot": {
+   "id": "p_enemy_crust_walker",
+   "name": "殻獣・岩歩兵パイロット",
+   "level": 5,
+   "melee": 110,
+   "ranged": 100,
+   "skill": 90,
+   "defense": 110,
+   "evade": 80,
+   "hit": 90,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_orlf_rifle",
+  "name": "黒環OMU・ライフル型",
+  "size": "M",
+  "hp": 5000,
+  "en": 120,
+  "armor": 950,
+  "mobility": 110,
+  "aim": 115,
+  "move": 5,
+  "ratings": {
+   "air": "B",
+   "land": "A",
+   "sea": "C",
+   "space": "S"
+  },
+  "repair": 4000,
+  "fund": 700,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_orlf_rifle_1",
+   "w_enemy_orlf_rifle_2"
+  ],
+  "boss": false,
+  "pilot": {
+   "id": "p_enemy_orlf_rifle",
+   "name": "黒環OMU・ライフル型パイロット",
+   "level": 7,
+   "melee": 100,
+   "ranged": 115,
+   "skill": 100,
+   "defense": 95,
+   "evade": 105,
+   "hit": 110,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_orlf_missile",
+  "name": "黒環OMU・ミサイル型",
+  "size": "M",
+  "hp": 4600,
+  "en": 120,
+  "armor": 850,
+  "mobility": 100,
+  "aim": 110,
+  "move": 4,
+  "ratings": {
+   "air": "B",
+   "land": "A",
+   "sea": "C",
+   "space": "S"
+  },
+  "repair": 3680,
+  "fund": 750,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_orlf_missile_1",
+   "w_enemy_orlf_missile_2"
+  ],
+  "boss": false,
+  "pilot": {
+   "id": "p_enemy_orlf_missile",
+   "name": "黒環OMU・ミサイル型パイロット",
+   "level": 7,
+   "melee": 90,
+   "ranged": 115,
+   "skill": 95,
+   "defense": 90,
+   "evade": 95,
+   "hit": 110,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_imp_knight",
+  "name": "緋翼晶騎兵・剣",
+  "size": "M",
+  "hp": 5400,
+  "en": 120,
+  "armor": 1050,
+  "mobility": 125,
+  "aim": 110,
+  "move": 5,
+  "ratings": {
+   "air": "B",
+   "land": "S",
+   "sea": "C",
+   "space": "D"
+  },
+  "repair": 4320,
+  "fund": 800,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_imp_knight_1",
+   "w_enemy_imp_knight_2"
+  ],
+  "boss": false,
+  "pilot": {
+   "id": "p_enemy_imp_knight",
+   "name": "緋翼晶騎兵・剣パイロット",
+   "level": 9,
+   "melee": 125,
+   "ranged": 100,
+   "skill": 120,
+   "defense": 100,
+   "evade": 110,
+   "hit": 105,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_imp_mage",
+  "name": "緋翼晶騎兵・術",
+  "size": "M",
+  "hp": 4800,
+  "en": 140,
+  "armor": 900,
+  "mobility": 110,
+  "aim": 115,
+  "move": 4,
+  "ratings": {
+   "air": "B",
+   "land": "S",
+   "sea": "C",
+   "space": "D"
+  },
+  "repair": 3840,
+  "fund": 800,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_imp_mage_1",
+   "w_enemy_imp_mage_2"
+  ],
+  "boss": false,
+  "pilot": {
+   "id": "p_enemy_imp_mage",
+   "name": "緋翼晶騎兵・術パイロット",
+   "level": 9,
+   "melee": 95,
+   "ranged": 120,
+   "skill": 105,
+   "defense": 95,
+   "evade": 105,
+   "hit": 115,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_imp_heavy",
+  "name": "帝国重装晶騎",
+  "size": "L",
+  "hp": 7200,
+  "en": 110,
+  "armor": 1500,
+  "mobility": 80,
+  "aim": 100,
+  "move": 3,
+  "ratings": {
+   "air": "D",
+   "land": "S",
+   "sea": "C",
+   "space": "D"
+  },
+  "repair": 5760,
+  "fund": 950,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_imp_heavy_1",
+   "w_enemy_imp_heavy_2"
+  ],
+  "boss": false,
+  "pilot": {
+   "id": "p_enemy_imp_heavy",
+   "name": "帝国重装晶騎パイロット",
+   "level": 10,
+   "melee": 115,
+   "ranged": 105,
+   "skill": 95,
+   "defense": 125,
+   "evade": 75,
+   "hit": 95,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_kaishoku_scout",
+  "name": "界喰・尖兵型",
+  "size": "M",
+  "hp": 4400,
+  "en": 120,
+  "armor": 900,
+  "mobility": 115,
+  "aim": 110,
+  "move": 5,
+  "ratings": {
+   "air": "B",
+   "land": "A",
+   "sea": "A",
+   "space": "A"
+  },
+  "repair": 3520,
+  "fund": 650,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_kaishoku_scout_1",
+   "w_enemy_kaishoku_scout_2"
+  ],
+  "boss": false,
+  "pilot": {
+   "id": "p_enemy_kaishoku_scout",
+   "name": "界喰・尖兵型パイロット",
+   "level": 6,
+   "melee": 105,
+   "ranged": 110,
+   "skill": 100,
+   "defense": 90,
+   "evade": 110,
+   "hit": 105,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_kaishoku_hunter",
+  "name": "界喰・中堅型",
+  "size": "M",
+  "hp": 5600,
+  "en": 130,
+  "armor": 1050,
+  "mobility": 130,
+  "aim": 125,
+  "move": 6,
+  "ratings": {
+   "air": "A",
+   "land": "A",
+   "sea": "A",
+   "space": "A"
+  },
+  "repair": 4480,
+  "fund": 900,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_kaishoku_hunter_1",
+   "w_enemy_kaishoku_hunter_2"
+  ],
+  "boss": false,
+  "pilot": {
+   "id": "p_enemy_kaishoku_hunter",
+   "name": "界喰・中堅型パイロット",
+   "level": 11,
+   "melee": 115,
+   "ranged": 120,
+   "skill": 115,
+   "defense": 100,
+   "evade": 120,
+   "hit": 120,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_dolomite",
+  "name": "岩殻王機ドロマイト",
+  "size": "L",
+  "hp": 14000,
+  "en": 150,
+  "armor": 2000,
+  "mobility": 60,
+  "aim": 100,
+  "move": 4,
+  "ratings": {
+   "air": "D",
+   "land": "S",
+   "sea": "A",
+   "space": "D"
+  },
+  "repair": 11200,
+  "fund": 3000,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_dolomite_1",
+   "w_enemy_dolomite_2"
+  ],
+  "boss": true,
+  "pilot": {
+   "id": "p_enemy_dolomite",
+   "name": "岩殻王機ドロマイトパイロット",
+   "level": 12,
+   "melee": 125,
+   "ranged": 110,
+   "skill": 95,
+   "defense": 140,
+   "evade": 60,
+   "hit": 100,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_shrike_00",
+  "name": "シュライク-00",
+  "size": "M",
+  "hp": 9000,
+  "en": 170,
+  "armor": 1200,
+  "mobility": 150,
+  "aim": 145,
+  "move": 7,
+  "ratings": {
+   "air": "A",
+   "land": "A",
+   "sea": "C",
+   "space": "S"
+  },
+  "repair": 7200,
+  "fund": 3500,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_shrike_00_1",
+   "w_enemy_shrike_00_2",
+   "w_enemy_shrike_00_3"
+  ],
+  "boss": true,
+  "pilot": {
+   "id": "p_enemy_shrike_00",
+   "name": "シュライク-00パイロット",
+   "level": 13,
+   "melee": 125,
+   "ranged": 135,
+   "skill": 125,
+   "defense": 110,
+   "evade": 135,
+   "hit": 135,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_carnelian",
+  "name": "緋晶騎カルネリアン",
+  "size": "M",
+  "hp": 9500,
+  "en": 170,
+  "armor": 1300,
+  "mobility": 145,
+  "aim": 130,
+  "move": 6,
+  "ratings": {
+   "air": "A",
+   "land": "S",
+   "sea": "B",
+   "space": "D"
+  },
+  "repair": 7600,
+  "fund": 3800,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_carnelian_1",
+   "w_enemy_carnelian_2",
+   "w_enemy_carnelian_3"
+  ],
+  "boss": true,
+  "pilot": {
+   "id": "p_enemy_carnelian",
+   "name": "緋晶騎カルネリアンパイロット",
+   "level": 14,
+   "melee": 135,
+   "ranged": 120,
+   "skill": 135,
+   "defense": 115,
+   "evade": 130,
+   "hit": 115,
+   "sp": 0,
+   "spirits": {}
+  }
+ },
+ {
+  "id": "enemy_tessera",
+  "name": "界喰編纂機テッセラ",
+  "size": "L",
+  "hp": 16000,
+  "en": 200,
+  "armor": 2200,
+  "mobility": 110,
+  "aim": 140,
+  "move": 5,
+  "ratings": {
+   "air": "A",
+   "land": "A",
+   "sea": "A",
+   "space": "A"
+  },
+  "repair": 12800,
+  "fund": 6000,
+  "morale_init": 100,
+  "weapons": [
+   "w_enemy_tessera_1",
+   "w_enemy_tessera_2",
+   "w_enemy_tessera_3"
+  ],
+  "boss": true,
+  "pilot": {
+   "id": "p_enemy_tessera",
+   "name": "界喰編纂機テッセラパイロット",
+   "level": 16,
+   "melee": 135,
+   "ranged": 140,
+   "skill": 130,
+   "defense": 140,
+   "evade": 110,
+   "hit": 135,
+   "sp": 0,
+   "spirits": {}
+  }
+ }
+]

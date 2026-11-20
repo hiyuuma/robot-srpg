@@ -1,0 +1,12 @@
+{
+  "plain":    {"name": "平地",       "cost": 1, "evade": 0,  "def": 0,  "domain": "land",  "block": false},
+  "road":     {"name": "舗装路",     "cost": 1, "evade": 0,  "def": 0,  "domain": "land",  "block": false},
+  "factory":  {"name": "工場",       "cost": 1, "evade": 10, "def": 15, "domain": "land",  "block": false},
+  "forest":   {"name": "森",         "cost": 2, "evade": 20, "def": 10, "domain": "land",  "block": false},
+  "bridge":   {"name": "橋",         "cost": 1, "evade": 0,  "def": 0,  "domain": "land",  "block": false},
+  "mountain": {"name": "岩山",       "cost": 2, "evade": 10, "def": 5,  "domain": "land",  "block": false},
+  "sea":      {"name": "海",         "cost": 2, "evade": 0,  "def": 0,  "domain": "sea",   "block": false},
+  "sky":      {"name": "空中",       "cost": 1, "evade": 0,  "def": 0,  "domain": "air",   "block": false},
+  "rock":     {"name": "崖",         "cost": 1, "evade": 0,  "def": 0,  "domain": "land",  "block": true},
+  "ship":     {"name": "艦",         "cost": 1, "evade": 0,  "def": 20, "domain": "land",  "block": true}
+}
