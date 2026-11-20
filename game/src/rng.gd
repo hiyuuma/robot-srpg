@@ -23,7 +23,7 @@ func next_u32() -> int:
 	return ((xorshifted >> rot) | (xorshifted << ((-rot) & 31))) & 0xFFFFFFFF
 
 ## float in [0,1)
-func randf() -> float:
+func next_f() -> float:
 	return next_u32() / 4294967296.0
 
 ## int in [a, b] inclusive
@@ -34,8 +34,8 @@ func randi_range(a: int, b: int) -> int:
 
 ## true with probability pct (percent)
 func chance(pct: float) -> bool:
-	return randf() * 100.0 < pct
+	return next_f() * 100.0 < pct
 
 ## float in [lo, hi)
-func randf_range(lo: float, hi: float) -> float:
-	return lo + randf() * (hi - lo)
+func next_f_range(lo: float, hi: float) -> float:
+	return lo + next_f() * (hi - lo)

@@ -6,6 +6,7 @@ const SIDE_PLAYER := "player"
 const SIDE_ENEMY := "enemy"
 
 var map: GameMap
+var db: DataDB
 var units: Array = []            # CombatUnit
 var turn := 1
 var phase := SIDE_PLAYER
@@ -14,6 +15,7 @@ var log: Array = []
 
 static func create(map_data: Dictionary, db: DataDB) -> Battle:
 	var b := Battle.new()
+	b.db = db
 	b.map = GameMap.from_data(map_data, db.terrain)
 	return b
 
