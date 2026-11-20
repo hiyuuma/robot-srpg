@@ -30,6 +30,16 @@ static func check_use(u: CombatUnit, w: Dictionary, target_pos: Vector2i) -> Str
 static func can_use(u: CombatUnit, w: Dictionary, target_pos: Vector2i) -> bool:
 	return check_use(u, w, target_pos) == ""
 
+## same as check_use plus terrain-domain check (weapon cannot fire into forbidden domains)
+static func check_use_on(u: CombatUnit, w: Dictionary, target_pos: Vector2i, map: GameMap) -> String:
+	var r := check_use(u, w, target_pos)
+	if r != "":
+		return r
+	var domain: String = map.terrain_at(target_pos).get("domain", "land")
+	if not w.get("domains", ["land", "sea", "air", "space"]).has(domain):
+		return "bad_domain"
+	return ""
+
 static func consume(u: CombatUnit, w: Dictionary) -> void:
 	if int(w.get("ammo", -1)) > 0:
 		u.ammo[w["id"]] = int(u.ammo.get(w["id"], 0)) - 1
