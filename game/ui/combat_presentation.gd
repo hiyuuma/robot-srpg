@@ -268,7 +268,9 @@ func _queue_melee(tw: Tween, step: Dictionary) -> void:
 		_queue_miss(tw, _def_slot)
 
 func _queue_ranged(tw: Tween, step: Dictionary) -> void:
-	tw.tween_callback(func(): _spawn_bolt(_att_slot.position + Vector2(80, 40), _def_slot.position + Vector2(-40, 40)))
+	tw.tween_callback(func():
+		GameAudio.play_se("shot")
+		_spawn_bolt(_att_slot.position + Vector2(80, 40), _def_slot.position + Vector2(-40, 40)))
 	tw.tween_interval(_td(0.28))
 	if step.hit:
 		_queue_hit(tw, step, _def_slot, _def_hp, step.def_hp_end)
@@ -277,7 +279,9 @@ func _queue_ranged(tw: Tween, step: Dictionary) -> void:
 
 func _queue_hit(tw: Tween, step: Dictionary, victim: Control, hp_bar: ProgressBar, hp_end: int) -> void:
 	var kb := _td(0.18)
-	tw.tween_callback(func(): _flash(victim))
+	tw.tween_callback(func():
+		GameAudio.play_combat_hit(step)
+		_flash(victim))
 	tw.tween_property(victim, "position", victim.position + Vector2(40, 0), kb)
 	tw.tween_property(hp_bar, "value", hp_end, _td(0.35))
 	tw.tween_callback(func(): _float_damage(victim.global_position + Vector2(0, -40), step.damage))

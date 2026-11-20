@@ -87,6 +87,7 @@ func _portrait(key: String) -> Texture2D:
 	return null
 
 func _advance() -> void:
+	GameAudio.play_se("confirm")
 	index += 1
 	if index >= lines.size():
 		visible = false

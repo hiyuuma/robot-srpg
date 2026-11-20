@@ -35,6 +35,9 @@ var _result_label: Label
 var _talk_queue: Array = []    # scenario file paths to play in order
 var _talk_context := ""        # "pre" | "event" | "enemy_pre" | "combat" | "post"
 var _reward_applied := false
+var _title_bgm_done := false
+var _boss_bgm_active := false
+var _play_talk_bgm := true
 
 func _ready() -> void:
 	db = DataDB.load_all()
@@ -60,7 +63,7 @@ func _wire_signals() -> void:
 	preview.cancelled.connect(_back_from_preview)
 	dialogue.finished.connect(_on_dialogue_done)
 	status.closed.connect(func(): ui_phase = Phase.MAP)
-	intermission.closed.connect(func(): ui_phase = Phase.MAP)
+	intermission.closed.connect(_on_intermission_closed)
 
 ## ---- episode / talk flow ----
 func _start_episode(idx: int) -> void:
@@ -70,12 +73,20 @@ func _start_episode(idx: int) -> void:
 		return
 	ep_idx = idx
 	_reward_applied = false
+	_boss_bgm_active = false
 	session = BattleSession.bootstrap_episode(db.episodes[idx], db, party, rng)
 	map_view.setup(session.battle.map)
 	units.bind(session.battle)
 	map_view.camera.make_current()
 	_talk_context = "pre"
 	_queue_talk(session.episode.get("pre", ""))
+	if idx == 0 and not _title_bgm_done:
+		_play_talk_bgm = false
+		GameAudio.play_bgm("title", false)
+		if not GameAudio.bgm_player().finished.is_connected(_on_title_bgm_finished):
+			GameAudio.bgm_player().finished.connect(_on_title_bgm_finished)
+	else:
+		_play_talk_bgm = true
 	_play_next_talk()
 	_refresh_hud()
 
@@ -89,10 +100,18 @@ func _play_next_talk() -> void:
 		_on_talks_done()
 		return
 	ui_phase = Phase.DIALOGUE
+	if _play_talk_bgm:
+		GameAudio.play_bgm("talk")
 	dialogue.start(_talk_queue.pop_front())
 
 func _on_dialogue_done() -> void:
 	_play_next_talk()
+
+func _on_title_bgm_finished() -> void:
+	_title_bgm_done = true
+	_play_talk_bgm = true
+	if ui_phase == Phase.DIALOGUE:
+		GameAudio.play_bgm("talk")
 
 func _on_talks_done() -> void:
 	match _talk_context:
@@ -110,13 +129,48 @@ func _on_talks_done() -> void:
 			ui_phase = Phase.MAP
 	_talk_context = ""
 	_refresh_hud()
+	_refresh_bgm()
+
+func _refresh_bgm() -> void:
+	if dialogue.visible or ui_phase == Phase.DIALOGUE:
+		if _play_talk_bgm:
+			GameAudio.play_bgm("talk")
+		return
+	if intermission.visible:
+		GameAudio.play_bgm("base")
+		return
+	if combat_pres.visible:
+		GameAudio.play_bgm("boss" if _want_boss_bgm() else "battle")
+		return
+	if ui_phase == Phase.MAP:
+		GameAudio.play_bgm("boss" if _want_boss_bgm() else "battle")
+
+func _want_boss_bgm() -> bool:
+	if _boss_bgm_active:
+		return true
+	if session == null:
+		return false
+	for u in session.battle.alive_units("enemy"):
+		if u.is_boss:
+			return true
+	return false
+
+func _note_boss_from_event(ev: Dictionary) -> void:
+	var eid := str(ev.get("id", ""))
+	if eid.contains("boss") or eid.contains("granitos"):
+		_boss_bgm_active = true
+	for u in ev.get("units", []):
+		if u is CombatUnit and u.is_boss:
+			_boss_bgm_active = true
 
 ## collect fired battle events; queue their talks if scenario files exist
 func _drain_events() -> void:
 	for ev in session.battle.poll_events():
+		_note_boss_from_event(ev)
 		if not ev.get("units", []).is_empty():
 			units.refresh()
 		_queue_talk(ev.get("talk", ""))
+	_refresh_bgm()
 
 func _on_battle_result() -> void:
 	if session.battle.result == "victory" and not _reward_applied:
@@ -141,6 +195,7 @@ func _refresh_hud() -> void:
 func _on_cursor_moved(_cell: Vector2i) -> void:
 	if ui_phase != Phase.MAP:
 		return
+	GameAudio.play_se("select")
 	_refresh_hud()
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -160,6 +215,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			pending_target = null
 			map_view.clear_highlights()
 			commands.show_root()
+			GameAudio.play_se("cancel")
 			get_viewport().set_input_as_handled()
 			return
 		match event.keycode:
@@ -168,7 +224,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_UP: map_view.move_cursor(0, -1)
 			KEY_DOWN: map_view.move_cursor(0, 1)
 			KEY_S: status.open(session, selected)
-			KEY_B: intermission.open(session)
+			KEY_B: _open_intermission()
 			KEY_E: _end_player_phase()
 			KEY_ENTER, KEY_KP_ENTER, KEY_SPACE: _confirm_cell()
 		if event.keycode in [KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_S, KEY_B, KEY_E, KEY_ENTER, KEY_KP_ENTER, KEY_SPACE]:
@@ -181,7 +237,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_MINUS:
 		map_view.camera.zoom /= 1.1
 
+func _open_intermission() -> void:
+	intermission.open(session)
+	GameAudio.play_bgm("base")
+
+func _on_intermission_closed() -> void:
+	ui_phase = Phase.MAP
+	_refresh_bgm()
+
 func _close_overlays() -> void:
+	GameAudio.play_se("cancel")
 	commands.hide_menu()
 	preview.hide_preview()
 	status._close()
@@ -206,6 +271,7 @@ func _on_cell_clicked(cell: Vector2i) -> void:
 	if pending_spirit != "":
 		if u and selected and session.spirits.check_cast(selected, pending_spirit, u) == "":
 			session.spirits.cast(selected, pending_spirit, u)
+			GameAudio.play_se("spirit")
 			var s: Dictionary = session.db.spirit(pending_spirit)
 			_show_msg("%s → %s 発動" % [s.name, u.pilot().get("name", u.unit_id)])
 			pending_spirit = ""
@@ -315,6 +381,7 @@ func _on_spirit(sid: String) -> void:
 		_show_msg("%s: 対象の味方を選択（Escでキャンセル）" % s.name)
 	else:
 		if session.spirits.cast(selected, sid) == "":
+			GameAudio.play_se("spirit")
 			_show_msg("%s 発動" % s.name)
 			session.battle.mark_acted(selected)
 			commands.hide_menu()
@@ -359,9 +426,11 @@ func _run_combat_exchange(att: CombatUnit, def: CombatUnit, wpn_id: String, stan
 		return
 	var steps := CombatSequenceBuilder.build_steps(att, def, wpn_id, res, session.db, snap)
 	ui_phase = Phase.LOCKED
+	_refresh_bgm()
 	combat_pres.play(steps, terrain_id)
 	await combat_pres.presentation_finished
 	ui_phase = Phase.MAP
+	_refresh_bgm()
 	_post_combat_cleanup(res, msg)
 
 func _combat_result_message(res: Dictionary) -> String:
@@ -385,6 +454,7 @@ func _post_combat_cleanup(res: Dictionary, msg: String) -> void:
 	_show_msg(msg)
 
 func _cancel_move() -> void:
+	GameAudio.play_se("cancel")
 	if selected and selected.moved:
 		selected.pos = _move_cancel_pos
 		selected.moved = false

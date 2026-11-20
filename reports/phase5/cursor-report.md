@@ -66,3 +66,42 @@
 - **防御スロットの機体名ラベル**: 右向き表示用に `scale.x = -1` している防御側スロットでは、子の `Placeholder` ラベルにも `scale.x = -1` を付与し、SD・頭部アイコンだけを鏡像のまま文字は正向きで読めるようにした（`combat_presentation.gd` の `_make_unit_slot`）。
 - **キャプチャタイミング**: `capture_combat.gd` で演出 `visible` になったフレームから 40 フレーム後に `shot_combat_presentation.png` を保存するよう変更（入場スライド途中のフレームを撮影）。
 - **再検証**: エンジンテスト **460 PASS**。スクショを `xvfb-run` + OpenGL3 で再取得。
+
+## 音響配線（2026-11-20）
+
+### オートロード
+
+- `game/audio/game_audio.gd` を `GameAudio` として登録（`project.godot`）。
+- BGM: 単一 `AudioStreamPlayer`、音量 **-12 dB**。MP3 はループ再生。
+- SE: **8 本**の `AudioStreamPlayer` プール、音量 **-6 dB**（同時発音用）。
+
+### BGM 切り替え（`main.gd`）
+
+| 場面 | 曲 |
+|------|-----|
+| 起動〜第1話会話直前 | `bgm_title`（1回再生、終了後に会話曲へ） |
+| 会話（pre/event/post 等） | `bgm_talk` |
+| マップ操作（通常） | `bgm_battle` |
+| ボス出現イベント以降／ボス生存時／戦闘演出中 | `bgm_boss` |
+| インターミッション（Bキー基地メニュー） | `bgm_base` |
+
+ボス判定: `ep01_granitos` 等のイベント ID、`CombatUnit.is_boss` のスポーン／生存。
+
+### SE フック
+
+| SE | 呼び出し箇所 |
+|----|----------------|
+| select | マップカーソル移動（`main._on_cursor_moved`） |
+| confirm | コマンド／武装／精神／スタンス選択、会話送り、戦闘予測「実行」 |
+| cancel | 移動キャンセル、Esc オーバーレイ閉じ、武器・精神選択戻し、予測「戻る」 |
+| spirit | 精神発動（単体／味方対象） |
+| shot | 戦闘演出・射撃弾道（`combat_presentation._queue_ranged`） |
+| hit / big_hit / explosion | ヒット時（`play_combat_hit`: 撃破=explosion、会心またはダメージ≥30=big_hit、通常=hit） |
+| levelup | `Party.give_exp` でレベルアップ成立時 |
+
+### 検証
+
+| 項目 | 結果 |
+|------|------|
+| エンジンテスト | **460 PASS** |
+| メインシーン | `godot --headless --path game --quit-after 3` スクリプトエラーなし |

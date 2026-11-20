@@ -70,19 +70,24 @@ func _on_pick(idx: int) -> void:
 	match _mode:
 		"root":
 			match idx:
-				0: command_selected.emit("attack")
-				1: command_selected.emit("spirit")
-				2: command_selected.emit("wait")
-				3: cancelled.emit()
+				0, 1, 2:
+					GameAudio.play_se("confirm")
+					command_selected.emit(["attack", "spirit", "wait"][idx])
+				3:
+					GameAudio.play_se("cancel")
+					cancelled.emit()
 		"weapon":
 			var ids: PackedStringArray = list.get_meta("ids")
 			if idx < ids.size():
+				GameAudio.play_se("confirm")
 				weapon_selected.emit(ids[idx])
 		"spirit":
 			var ids: PackedStringArray = list.get_meta("ids")
 			if idx < ids.size():
+				GameAudio.play_se("confirm")
 				spirit_selected.emit(ids[idx])
 		"stance":
 			var stances := ["counter", "defend", "evade", "none"]
 			if idx < stances.size():
+				GameAudio.play_se("confirm")
 				stance_selected.emit(stances[idx])

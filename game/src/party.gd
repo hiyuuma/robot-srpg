@@ -31,6 +31,8 @@ func give_exp(pilot_id: String, amount: int) -> int:
 		p["exp"] -= need
 		_level_up(p)
 		ups += 1
+	if ups > 0:
+		GameAudio.play_se("levelup")
 	return ups
 
 func _level_up(p: Dictionary) -> void:

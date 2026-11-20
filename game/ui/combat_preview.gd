@@ -23,11 +23,15 @@ func _ready() -> void:
 	v.add_child(row)
 	var ok := Button.new()
 	ok.text = "実行"
-	ok.pressed.connect(func(): confirmed.emit())
+	ok.pressed.connect(func():
+		GameAudio.play_se("confirm")
+		confirmed.emit())
 	row.add_child(ok)
 	var no := Button.new()
 	no.text = "戻る"
-	no.pressed.connect(func(): cancelled.emit())
+	no.pressed.connect(func():
+		GameAudio.play_se("cancel")
+		cancelled.emit())
 	row.add_child(no)
 
 func show_preview(att: CombatUnit, def: CombatUnit, prev: Dictionary, stance: String) -> void:
