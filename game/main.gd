@@ -22,6 +22,7 @@ var ui_phase := Phase.DIALOGUE
 var selected: CombatUnit
 var move_from: Vector2i
 var pending_weapon := ""
+var pending_spirit := ""        # ally-target spirit awaiting cursor pick
 var pending_target: CombatUnit
 var preview_stance := "counter"
 var _move_cancel_pos: Vector2i
@@ -149,6 +150,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		return
 	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_ESCAPE and (pending_spirit != "" or pending_weapon != ""):
+			pending_spirit = ""
+			pending_weapon = ""
+			pending_target = null
+			map_view.clear_highlights()
+			commands.show_root()
+			get_viewport().set_input_as_handled()
+			return
 		match event.keycode:
 			KEY_LEFT: map_view.move_cursor(-1, 0)
 			KEY_RIGHT: map_view.move_cursor(1, 0)
@@ -176,6 +185,7 @@ func _close_overlays() -> void:
 	map_view.clear_highlights()
 	selected = null
 	pending_weapon = ""
+	pending_spirit = ""
 	pending_target = null
 
 func _confirm_cell() -> void:
@@ -189,6 +199,16 @@ func _on_cell_clicked(cell: Vector2i) -> void:
 	if session.battle.result != "":
 		return
 	var u := session.battle.unit_at(cell)
+	if pending_spirit != "":
+		if u and selected and session.spirits.check_cast(selected, pending_spirit, u) == "":
+			session.spirits.cast(selected, pending_spirit, u)
+			var s: Dictionary = session.db.spirit(pending_spirit)
+			_show_msg("%s → %s 発動" % [s.name, u.pilot().get("name", u.unit_id)])
+			pending_spirit = ""
+			map_view.clear_highlights()
+			session.battle.mark_acted(selected)
+			_after_action()
+		return
 	if pending_weapon != "":
 		if u and u.side == "enemy" and selected:
 			var weapons := session.weapons_on_target_at(selected, selected.pos, cell)
@@ -278,15 +298,17 @@ func _on_weapon(wid: String) -> void:
 func _on_spirit(sid: String) -> void:
 	var s: Dictionary = session.db.spirit(sid)
 	if s.get("target") == "ally":
-		_show_msg("味方を選択して精神を発動")
-		# simplified: target first castable ally — proper selection UI is C03
-		for ally in session.battle.alive_units("player"):
-			if session.spirits.cast(selected, sid, ally) == "":
-				_show_msg("%s 発動" % s.name)
-				session.battle.mark_acted(selected)
-				commands.hide_menu()
-				_after_action()
-				return
+		var allies := {}
+		for ally in session.battle.alive_units(selected.side):
+			if session.spirits.check_cast(selected, sid, ally) == "":
+				allies[ally.pos] = true
+		if allies.is_empty():
+			_show_msg("対象にできる味方がいません")
+			return
+		pending_spirit = sid
+		commands.hide_menu()
+		map_view.set_highlights(allies, {})
+		_show_msg("%s: 対象の味方を選択（Escでキャンセル）" % s.name)
 	else:
 		if session.spirits.cast(selected, sid) == "":
 			_show_msg("%s 発動" % s.name)
