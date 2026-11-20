@@ -1,0 +1,1 @@
+Gate1 art is copied here by `game/scripts/setup_assets.sh` from the repo-root `assets/gate1/` folder.
