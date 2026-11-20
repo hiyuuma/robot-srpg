@@ -3,13 +3,17 @@ class_name UnitLayer
 extends Node2D
 
 const TILE_PX := MapColors.TILE_PX
-const ICON_MAGRADE := "res://assets/gate1/ICON_MAGRADO_HEAD.png"
+const ICON_DIR := "res://assets/gate1/icons/"
 
 var battle: Battle
-var _tex_magrade: Texture2D
+var _tex_cache: Dictionary = {}
 
-func _ready() -> void:
-	_tex_magrade = _load_tex(ICON_MAGRADE)
+func _tex_for(unit_id: String) -> Texture2D:
+	if _tex_cache.has(unit_id):
+		return _tex_cache[unit_id]
+	var t: Texture2D = _load_tex(ICON_DIR + unit_id + ".png")
+	_tex_cache[unit_id] = t
+	return t
 
 static func _load_tex(path: String) -> Texture2D:
 	var t: Variant = load(path)
@@ -37,8 +41,9 @@ func _draw() -> void:
 		if u.acted:
 			ring_col = ring_col.darkened(0.45)
 		draw_circle(Vector2(cx, cy), 18.0, ring_col)
-		if u.unit_id == "magrade" and _tex_magrade:
-			draw_texture_rect(_tex_magrade, Rect2(cx - 16, cy - 16, 32, 32), false)
+		var tex: Texture2D = _tex_for(u.unit_id)
+		if tex:
+			draw_texture_rect(tex, Rect2(cx - 16, cy - 16, 32, 32), false)
 		else:
 			var name: String = u.data().get("name", "?")
 			var initial := name.substr(0, mini(2, name.length()))

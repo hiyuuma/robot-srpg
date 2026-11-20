@@ -1,10 +1,11 @@
 extends SceneTree
 ## Acceptance screenshot tool (commander use).
 ## Run: godot --path game --rendering-driver opengl3 --script tools/capture.gd
-## Saves reports/phase3/shot_1_dialogue.png and shot_2_map.png.
+## Plays through the episode pre-dialogue, then screenshots the map.
 
-var _stage := 0
-var _wait := 0
+var _frame := 0
+var _presses := 0
+var _snapped_dialogue := false
 
 func _initialize() -> void:
 	var packed: PackedScene = load("res://main.tscn")
@@ -26,35 +27,16 @@ func _press_accept() -> void:
 	Input.parse_input_event(ev2)
 
 func _process(_delta: float) -> bool:
-	_wait += 1
-	match _stage:
-		0:
-			if _wait > 90:
-				_snap("res://../reports/phase3/shot_1_dialogue.png")
-				_stage = 1
-				_wait = 0
-		1:
-			if _wait > 10:
-				_press_accept()
-				_wait = 0
-				_stage = 2
-		2:
-			if _wait > 30:
-				_press_accept()
-				_wait = 0
-				_stage = 3
-		3:
-			if _wait > 30:
-				_press_accept()
-				_wait = 0
-				_stage = 4
-		4:
-			if _wait > 30:
-				_press_accept()
-				_wait = 0
-				_stage = 5
-		5:
-			if _wait > 60:
-				_snap("res://../reports/phase3/shot_2_map.png")
-				return true
+	_frame += 1
+	if not _snapped_dialogue and _frame > 90:
+		_snap("res://../reports/phase4/shot_ep01_dialogue.png")
+		_snapped_dialogue = true
+	if _snapped_dialogue and _presses < 45 and _frame % 15 == 0:
+		_press_accept()
+		_presses += 1
+	if _presses >= 45 and _frame % 60 == 0:
+		_snap("res://../reports/phase4/shot_ep01_map.png")
+		return true
+	if _frame > 3000:
+		return true
 	return false
