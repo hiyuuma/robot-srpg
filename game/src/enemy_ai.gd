@@ -38,6 +38,8 @@ func decide(u: CombatUnit, b: Battle, db: DataDB) -> Dictionary:
 		for tgt in targets:
 			for wid in u.weapon_ids():
 				var w: Dictionary = db.weapon(wid)
+				if cell != u.pos and not w.get("p", false):
+					continue  # non-P weapons can't fire after moving
 				if Weapons.check_use_on_at(u, w, cell, tgt.pos, b.map) != "":
 					continue
 				var s := _score(u, tgt, w, b.map)

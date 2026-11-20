@@ -53,6 +53,9 @@ func _refresh() -> void:
 	var p := session.party
 	info.text = "資金 %d" % p.funds
 	params.clear()
+	if not p.has_feature("modify"):
+		params.add_item("改造機能は未解禁です")
+		return
 	for param in ["hp", "en", "armor", "mobility", "aim", "weapon"]:
 		var st := p.mod_stage(_selected_unit, param)
 		var cost := p.mod_cost(param, st)
@@ -63,6 +66,9 @@ func _on_param(idx: int) -> void:
 	if idx >= keys.size():
 		return
 	var param: String = keys[idx]
+	if not session.party.has_feature("modify"):
+		log.text = "改造機能は未解禁です"
+		return
 	var reason := session.party.modify(_selected_unit, param)
 	if reason == "":
 		log.text = "%s を改造しました。" % param

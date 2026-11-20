@@ -13,7 +13,8 @@ func run(t: SceneTree) -> void:
 	t.eq(b.alive_units("player").size(), 2, "ep1: 2 initial player units")
 	t.eq(b.alive_units("enemy").size(), 6, "ep1: 6 initial enemies")
 	t.eq(b.unit_at(Vector2i(1, 4)).pilot_id, "hiura_tetta", "tetta at west dock")
-	t.eq(BattleSession.scenario_path("ep01_pre"), "", "absent talk file skipped")
+	t.eq(BattleSession.scenario_path("ep01_pre"), "res://data/scenarios/ep01_pre.json", "present talk resolves")
+	t.eq(BattleSession.scenario_path("ep99_missing"), "", "absent talk file skipped")
 
 	# --- turn trigger: t2 player join ---
 	b.end_phase()                      # -> enemy t1
