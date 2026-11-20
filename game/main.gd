@@ -1,5 +1,8 @@
 extends Control
 
+const CombatSequenceBuilder := preload("res://ui/combat_sequence.gd")
+const PresentationSettings := preload("res://ui/combat_presentation_settings.gd")
+
 enum Phase { DIALOGUE, MAP, LOCKED }
 
 @onready var world: Node2D = $World
@@ -11,6 +14,7 @@ enum Phase { DIALOGUE, MAP, LOCKED }
 @onready var status: StatusScreen = $StatusScreen
 @onready var dialogue: DialogueWindow = $DialogueWindow
 @onready var intermission: IntermissionMenu = $IntermissionMenu
+@onready var combat_pres = $CombatPresentation
 
 var db: DataDB
 var party: Party
@@ -140,7 +144,7 @@ func _on_cursor_moved(_cell: Vector2i) -> void:
 	_refresh_hud()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if ui_phase == Phase.LOCKED:
+	if ui_phase == Phase.LOCKED and not combat_pres.visible:
 		return
 	if dialogue.visible:
 		return
@@ -334,21 +338,51 @@ func _back_from_preview() -> void:
 func _execute_attack() -> void:
 	if selected == null or pending_target == null or pending_weapon == "":
 		return
-	var res := Combat.resolve_attack(selected, pending_target, pending_weapon, session.battle, session.rng, {"stance": preview_stance})
+	var att := selected
+	var def := pending_target
+	var wpn := pending_weapon
+	var stance := preview_stance
 	preview.hide_preview()
+	commands.hide_menu()
+	await _run_combat_exchange(att, def, wpn, stance)
 	pending_weapon = ""
 	pending_target = null
-	commands.hide_menu()
-	units.refresh()
-	_drain_events()
-	session.battle.evaluate()
+	_after_action()
+
+func _run_combat_exchange(att: CombatUnit, def: CombatUnit, wpn_id: String, stance: String) -> void:
+	var snap := CombatSequenceBuilder.hp_snapshot(att, def)
+	var res := Combat.resolve_attack(att, def, wpn_id, session.battle, session.rng, {"stance": stance})
+	var terrain_id: String = session.battle.map.terrain_at(def.pos).get("id", "plain")
+	var msg := _combat_result_message(res)
+	if PresentationSettings.disabled or not res.get("ok", false):
+		_post_combat_cleanup(res, msg)
+		return
+	var steps := CombatSequenceBuilder.build_steps(att, def, wpn_id, res, session.db, snap)
+	ui_phase = Phase.LOCKED
+	combat_pres.play(steps, terrain_id)
+	await combat_pres.presentation_finished
+	ui_phase = Phase.MAP
+	_post_combat_cleanup(res, msg)
+
+func _combat_result_message(res: Dictionary) -> String:
+	if not res.get("ok", false):
+		return res.get("reason", "攻撃不可")
 	var msg := "命中" if res.get("hit", false) else "外れ"
 	if res.get("damage", 0) > 0:
 		msg += " ダメージ %d" % res.damage
 	if res.get("destroyed", false):
 		msg += " 撃破!"
+	if res.has("counter"):
+		var cr: Dictionary = res["counter"]
+		if cr.get("hit", false) and cr.get("damage", 0) > 0:
+			msg += " 反撃 %d" % cr.damage
+	return msg
+
+func _post_combat_cleanup(res: Dictionary, msg: String) -> void:
+	units.refresh()
+	_drain_events()
+	session.battle.evaluate()
 	_show_msg(msg)
-	_after_action()
 
 func _cancel_move() -> void:
 	if selected and selected.moved:
@@ -390,7 +424,10 @@ func _run_enemy_turn() -> void:
 		_talk_context = "enemy_pre"
 		_play_next_talk()
 	else:
-		call_deferred("_enemy_steps")
+		call_deferred("_enemy_steps_async")
+
+func _enemy_steps_async() -> void:
+	await _enemy_steps()
 
 func _enemy_steps() -> void:
 	while session.battle.phase == Battle.SIDE_ENEMY and session.battle.result == "":
@@ -405,12 +442,12 @@ func _enemy_steps() -> void:
 			session.battle.move_unit(u, plan["move"])
 		if plan.get("attack") != null:
 			var atk: Dictionary = plan["attack"]
-			Combat.resolve_attack(u, atk["target"], atk["weapon"], session.battle, session.rng)
+			await _run_combat_exchange(u, atk["target"], atk["weapon"], "counter")
 		else:
 			session.battle.mark_acted(u)
-		_drain_events()
-		session.battle.evaluate()
-		units.refresh()
+			units.refresh()
+			_drain_events()
+			session.battle.evaluate()
 		if session.battle.result != "":
 			break
 	units.refresh()

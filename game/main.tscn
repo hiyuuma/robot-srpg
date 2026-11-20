@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://main.gd" id="1"]
 [ext_resource type="Script" path="res://ui/map_view.gd" id="2"]
@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://ui/status_screen.gd" id="7"]
 [ext_resource type="Script" path="res://ui/dialogue_window.gd" id="8"]
 [ext_resource type="Script" path="res://ui/intermission_menu.gd" id="9"]
+[ext_resource type="Script" path="res://ui/combat_presentation.gd" id="10"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -71,3 +72,6 @@ layout_mode = 0
 offset_left = 430.0
 offset_top = 160.0
 script = ExtResource("9")
+
+[node name="CombatPresentation" type="CanvasLayer" parent="."]
+script = ExtResource("10")
