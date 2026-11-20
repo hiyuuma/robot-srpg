@@ -46,3 +46,20 @@ static func consume(u: CombatUnit, w: Dictionary) -> void:
 	u.en = maxi(0, u.en - int(w.get("en", 0)))
 	# 狙撃 is consumed on attack
 	u.consume_flag("sogeki")
+
+## usability when unit would stand at `from` (for AI evaluation): ignores moved/acted
+static func check_use_on_at(u: CombatUnit, w: Dictionary, from: Vector2i, target_pos: Vector2i, map: GameMap) -> String:
+	var r: Array = range_of(u, w)
+	var d: int = absi(target_pos.x - from.x) + absi(target_pos.y - from.y)
+	if d < r[0] or d > r[1]:
+		return "out_of_range"
+	if int(w.get("ammo", -1)) > 0 and int(u.ammo.get(w["id"], 0)) <= 0:
+		return "no_ammo"
+	if int(w.get("en", 0)) > u.en:
+		return "no_en"
+	if int(w.get("morale", 0)) > u.morale:
+		return "morale_low"
+	var domain: String = map.terrain_at(target_pos).get("domain", "land")
+	if not w.get("domains", ["land", "sea", "air", "space"]).has(domain):
+		return "bad_domain"
+	return ""
