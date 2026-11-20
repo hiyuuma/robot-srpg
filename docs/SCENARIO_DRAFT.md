@@ -1,7 +1,7 @@
 # シナリオ原案『混界戦線（仮称）』— SCENARIO_DRAFT.md
 
 作成: 2026-11-20 / 担当: Antigravity（Gemini 4 Neon）
-状態: ドラフト v1.0（ゲート G1a 承認待ち）
+状態: ドラフト v1.0（2026-11-20 ゲート G1a 通過: 確定待ち論点5点はすべて推奨案でユーザー確定済み）
 準拠: `docs/PLAN.md`（v0.2）、`docs/DESIGN.md`（v0.1）、`docs/SCENARIO_BRIEF.md`
 
 > [!NOTE]
