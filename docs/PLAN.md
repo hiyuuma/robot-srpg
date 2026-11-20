@@ -1,4 +1,4 @@
-> **担当変更の注記（2026-11-20、ユーザー決定）**: agy（Antigravity）への委任は全面停止中（個人 Google AI Pro ログインの他社エージェント経由利用が Antigravity 追加規約 §6 に抵触するため）。本書でシナリオ作成の主担当とされている Gemini 4 Neon（agy）レーンは、当面フォールバックの **Codex** に切り替える。API 経由（Vertex AI 等）への移行はユーザーの別途判断待ち。
+> **担当変更の注記（2026-11-20）**: agy（Antigravity）への委任は全面停止中（個人 Google AI Pro ログインの他社エージェント経由利用が Antigravity 追加規約 §6 に抵触するため、ユーザー決定）。代替レーンとして **Vertex AI 経由の Gemini 4 Neon** が開通済み（ヘルパー `~/workspace/custom-connectors/custom.vertex-gemini/bin/vertex_gemini.py`、課金は GDP クレジット）。今後のシナリオ作成は Vertex 経由 Neon を第一選択とし、Codex は予備フォールバックとして維持する。
 
 # PLAN.md — スパロボ風オリジナルロボットSRPG（仮称プロジェクト）
 
