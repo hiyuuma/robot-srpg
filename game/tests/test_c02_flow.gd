@@ -85,7 +85,7 @@ func run(t: SceneTree) -> void:
 	t.eq(evs.size(), 1, "marcus death fires phase2")
 	t.eq(evs[0].get("id"), "ep03_lexis_descent", "ep3 phase2 event")
 	t.ok(b4.unit_at(Vector2i(15, 1)).unit_id == "enemy_tessera", "tessera descended")
-	t.eq(b4.alive_units("enemy").size(), 6, "empire retreated, kaishoku remains")
+	t.eq(b4.alive_units("enemy").size(), 4, "empire retreated, kaishoku remains")
 	t.eq(b4.map.meta["win"].get("unit"), "enemy_tessera", "win switched to tessera")
 	t.eq(b4.alive_units("player")[0].morale, before_morale + 5, "all allies morale +5")
 	t.eq(b4.evaluate(), "", "no instant win after phase2")

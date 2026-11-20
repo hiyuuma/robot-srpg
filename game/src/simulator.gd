@@ -61,13 +61,19 @@ static func run_episode(db: DataDB, ep: Dictionary, party: Party, rng: Srng) -> 
 	var deaths := 0
 	var hp_sum := 0.0
 	var n := 0
+	var dead_pilots: Array = []
 	for id in player_ids:
 		var u: CombatUnit = player_ids[id]
 		n += 1
 		if u.hp <= 0:
 			deaths += 1
+			dead_pilots.append(u.pilot_id if u.pilot_id != "" else u.unit_id)
 		else:
 			hp_sum += float(u.hp) / float(u.max_hp())
+	var enemy_alive := 0
+	for u in b.units:
+		if u.side == Battle.SIDE_ENEMY and u.alive():
+			enemy_alive += 1
 	var boss_fights: Array = []
 	for bid in boss_seen:
 		var u: CombatUnit = null
@@ -85,6 +91,8 @@ static func run_episode(db: DataDB, ep: Dictionary, party: Party, rng: Srng) -> 
 		"result": result,
 		"turns": b.turn,
 		"ally_deaths": deaths,
+		"dead_pilots": dead_pilots,
+		"enemy_alive": enemy_alive,
 		"avg_hp_pct": (hp_sum / n * 100.0) if n > 0 else 0.0,
 		"boss_fights": boss_fights,
 		"events": event_ids,

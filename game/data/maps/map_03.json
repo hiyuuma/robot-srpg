@@ -1,6 +1,21 @@
 {
-  "id": "map_03", "name": "三界の灯、界喰の門",
-  "legend": {".": "plain", "r": "road", "F": "factory", "f": "forest", "b": "bridge", "s": "sea", "m": "mountain", "X": "rock", "S": "ship", "v": "valley", "h": "hill", "w": "shallows", "g": "gate"},
+  "id": "map_03",
+  "name": "三界の灯、界喰の門",
+  "legend": {
+    ".": "plain",
+    "r": "road",
+    "F": "factory",
+    "f": "forest",
+    "b": "bridge",
+    "s": "sea",
+    "m": "mountain",
+    "X": "rock",
+    "S": "ship",
+    "v": "valley",
+    "h": "hill",
+    "w": "shallows",
+    "g": "gate"
+  },
   "rows": [
     "hhhhh..f......ggg.",
     "h.hhh..ff....g..g.",
@@ -17,54 +32,283 @@
     "F.rrrrrr.rrrrrr.F.",
     "rrrr..f......f...."
   ],
-  "win": {"type": "defeat_unit", "unit": "enemy_carnelian"},
-  "lose": {"type": "units_dead", "pilots": ["hiura_tetta", "sena_wataru", "cedric_levere"]},
+  "win": {
+    "type": "defeat_unit",
+    "unit": "enemy_carnelian"
+  },
+  "lose": {
+    "type": "units_dead",
+    "pilots": [
+      "hiura_tetta",
+      "sena_wataru",
+      "cedric_levere"
+    ]
+  },
   "spawns": {
     "initial": [
-      {"id": "p_tetta", "unit": "magrade", "pilot": "hiura_tetta", "side": "player", "pos": [4, 12]},
-      {"id": "p_suzu", "unit": "kagaribi", "pilot": "kajitani_suzu", "side": "player", "pos": [5, 12]},
-      {"id": "p_genzo", "unit": "gouzan", "pilot": "iwakura_genzo", "side": "player", "pos": [3, 12]},
-      {"id": "p_sena", "unit": "kestrel_07", "pilot": "sena_wataru", "side": "player", "pos": [10, 12]},
-      {"id": "p_tsumugi", "unit": "longbow_09", "pilot": "hozumi_tsumugi", "side": "player", "pos": [11, 12]},
-      {"id": "p_renji", "unit": "halberd_03", "pilot": "kashimura_renji", "side": "player", "pos": [12, 12]},
-      {"id": "p_cedric", "unit": "eldmir", "pilot": "cedric_levere", "side": "player", "pos": [13, 12]},
-      {"id": "p_iris", "unit": "cordia", "pilot": "iris_valen", "side": "player", "pos": [14, 12]},
-      {"id": "p_killian", "unit": "ash_vein", "pilot": "killian_ash", "side": "player", "pos": [10, 8]},
-      {"id": "e_marcus", "unit": "enemy_carnelian", "side": "enemy", "pos": [14, 2], "group": "empire"},
-      {"id": "e_kn1", "unit": "enemy_imp_knight", "side": "enemy", "pos": [11, 3], "group": "empire"},
-      {"id": "e_kn2", "unit": "enemy_imp_knight", "side": "enemy", "pos": [13, 3], "group": "empire"},
-      {"id": "e_kn3", "unit": "enemy_imp_knight", "side": "enemy", "pos": [15, 4], "group": "empire"},
-      {"id": "e_mg1", "unit": "enemy_imp_mage", "side": "enemy", "pos": [10, 3], "group": "empire"},
-      {"id": "e_mg2", "unit": "enemy_imp_mage", "side": "enemy", "pos": [14, 4], "group": "empire"},
-      {"id": "e_hv1", "unit": "enemy_imp_heavy", "side": "enemy", "pos": [8, 4], "group": "empire"},
-      {"id": "e_hv2", "unit": "enemy_imp_heavy", "side": "enemy", "pos": [12, 4], "group": "empire"}
+      {
+        "id": "p_tetta",
+        "unit": "magrade",
+        "pilot": "hiura_tetta",
+        "side": "player",
+        "pos": [
+          4,
+          12
+        ]
+      },
+      {
+        "id": "p_suzu",
+        "unit": "kagaribi",
+        "pilot": "kajitani_suzu",
+        "side": "player",
+        "pos": [
+          5,
+          12
+        ]
+      },
+      {
+        "id": "p_genzo",
+        "unit": "gouzan",
+        "pilot": "iwakura_genzo",
+        "side": "player",
+        "pos": [
+          3,
+          12
+        ]
+      },
+      {
+        "id": "p_sena",
+        "unit": "kestrel_07",
+        "pilot": "sena_wataru",
+        "side": "player",
+        "pos": [
+          10,
+          12
+        ]
+      },
+      {
+        "id": "p_tsumugi",
+        "unit": "longbow_09",
+        "pilot": "hozumi_tsumugi",
+        "side": "player",
+        "pos": [
+          11,
+          12
+        ]
+      },
+      {
+        "id": "p_renji",
+        "unit": "halberd_03",
+        "pilot": "kashimura_renji",
+        "side": "player",
+        "pos": [
+          12,
+          12
+        ]
+      },
+      {
+        "id": "p_cedric",
+        "unit": "eldmir",
+        "pilot": "cedric_levere",
+        "side": "player",
+        "pos": [
+          13,
+          12
+        ]
+      },
+      {
+        "id": "p_iris",
+        "unit": "cordia",
+        "pilot": "iris_valen",
+        "side": "player",
+        "pos": [
+          14,
+          12
+        ]
+      },
+      {
+        "id": "p_killian",
+        "unit": "ash_vein",
+        "pilot": "killian_ash",
+        "side": "player",
+        "pos": [
+          10,
+          8
+        ]
+      },
+      {
+        "id": "e_marcus",
+        "unit": "enemy_carnelian",
+        "side": "enemy",
+        "pos": [
+          14,
+          2
+        ],
+        "group": "empire"
+      },
+      {
+        "id": "e_kn1",
+        "unit": "enemy_imp_knight",
+        "side": "enemy",
+        "pos": [
+          11,
+          3
+        ],
+        "group": "empire"
+      },
+      {
+        "id": "e_kn2",
+        "unit": "enemy_imp_knight",
+        "side": "enemy",
+        "pos": [
+          13,
+          3
+        ],
+        "group": "empire"
+      },
+      {
+        "id": "e_kn3",
+        "unit": "enemy_imp_knight",
+        "side": "enemy",
+        "pos": [
+          15,
+          4
+        ],
+        "group": "empire"
+      },
+      {
+        "id": "e_mg1",
+        "unit": "enemy_imp_mage",
+        "side": "enemy",
+        "pos": [
+          10,
+          3
+        ],
+        "group": "empire"
+      },
+      {
+        "id": "e_mg2",
+        "unit": "enemy_imp_mage",
+        "side": "enemy",
+        "pos": [
+          14,
+          4
+        ],
+        "group": "empire"
+      },
+      {
+        "id": "e_hv1",
+        "unit": "enemy_imp_heavy",
+        "side": "enemy",
+        "pos": [
+          8,
+          4
+        ],
+        "group": "empire"
+      },
+      {
+        "id": "e_hv2",
+        "unit": "enemy_imp_heavy",
+        "side": "enemy",
+        "pos": [
+          12,
+          4
+        ],
+        "group": "empire"
+      }
     ],
     "events": [
       {
         "id": "ep03_lexis_descent",
         "triggers": [
-          {"type": "unit_dead", "unit": "enemy_carnelian"},
-          {"type": "turn", "turn": 5, "phase": "player"}
+          {
+            "type": "unit_dead",
+            "unit": "enemy_carnelian"
+          },
+          {
+            "type": "turn",
+            "turn": 5,
+            "phase": "player"
+          }
         ],
         "units": [
-          {"id": "e_lexis", "unit": "enemy_tessera", "side": "enemy", "pos": [15, 1], "group": "kaishoku"},
-          {"id": "e_kh1", "unit": "enemy_kaishoku_hunter", "side": "enemy", "pos": [11, 0], "group": "kaishoku"},
-          {"id": "e_kh2", "unit": "enemy_kaishoku_hunter", "side": "enemy", "pos": [12, 0], "group": "kaishoku"},
-          {"id": "e_kh3", "unit": "enemy_kaishoku_hunter", "side": "enemy", "pos": [13, 0], "group": "kaishoku"},
-          {"id": "e_kh4", "unit": "enemy_kaishoku_hunter", "side": "enemy", "pos": [14, 1], "group": "kaishoku"},
-          {"id": "e_kh5", "unit": "enemy_kaishoku_hunter", "side": "enemy", "pos": [17, 1], "group": "kaishoku"}
+          {
+            "id": "e_lexis",
+            "unit": "enemy_tessera",
+            "side": "enemy",
+            "pos": [
+              15,
+              1
+            ],
+            "group": "kaishoku"
+          },
+          {
+            "id": "e_kh1",
+            "unit": "enemy_kaishoku_hunter",
+            "side": "enemy",
+            "pos": [
+              11,
+              0
+            ],
+            "group": "kaishoku"
+          },
+          {
+            "id": "e_kh2",
+            "unit": "enemy_kaishoku_hunter",
+            "side": "enemy",
+            "pos": [
+              12,
+              0
+            ],
+            "group": "kaishoku"
+          },
+          {
+            "id": "e_kh3",
+            "unit": "enemy_kaishoku_hunter",
+            "side": "enemy",
+            "pos": [
+              13,
+              0
+            ],
+            "group": "kaishoku"
+          }
         ],
         "actions": [
-          {"type": "set_win", "win": {"type": "defeat_unit", "unit": "enemy_tessera"}},
-          {"type": "retreat_group", "group": "empire"},
-          {"type": "morale_all", "side": "player", "delta": 5}
+          {
+            "type": "set_win",
+            "win": {
+              "type": "defeat_unit",
+              "unit": "enemy_tessera"
+            }
+          },
+          {
+            "type": "retreat_group",
+            "group": "empire"
+          },
+          {
+            "type": "morale_all",
+            "side": "player",
+            "delta": 5
+          }
         ],
         "talk": "ep03_event_phase2"
       }
     ],
     "duels": [
-      {"units": ["ash_vein", "enemy_carnelian"], "talk": "ep03_event_duel_killian"},
-      {"units": ["eldmir", "enemy_carnelian"], "talk": "ep03_event_duel_cedric"}
+      {
+        "units": [
+          "ash_vein",
+          "enemy_carnelian"
+        ],
+        "talk": "ep03_event_duel_killian"
+      },
+      {
+        "units": [
+          "eldmir",
+          "enemy_carnelian"
+        ],
+        "talk": "ep03_event_duel_cedric"
+      }
     ]
   }
 }
