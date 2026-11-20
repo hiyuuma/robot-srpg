@@ -6,6 +6,8 @@ const Seq := preload("res://ui/combat_sequence.gd")
 
 var _pres
 var _frame := 0
+var _vis_frame := -1
+const CAPTURE_DELAY_FRAMES := 40
 
 func _initialize() -> void:
 	var db := DataDB.load_all()
@@ -43,7 +45,9 @@ func _snap(path: String) -> void:
 
 func _process(_delta: float) -> bool:
 	_frame += 1
-	if _pres.visible:
+	if _pres.visible and _vis_frame < 0:
+		_vis_frame = _frame
+	if _vis_frame > 0 and _frame >= _vis_frame + CAPTURE_DELAY_FRAMES:
 		_snap("res://../reports/phase5/shot_combat_presentation.png")
 		return true
 	if _frame > 400:

@@ -60,3 +60,9 @@
 ## Git
 
 本セッションでチケット単位コミットを実施（`git -c user.name=cursor -c user.email=cursor@local`）。
+
+## 修正ラウンド（2026-11-20）
+
+- **防御スロットの機体名ラベル**: 右向き表示用に `scale.x = -1` している防御側スロットでは、子の `Placeholder` ラベルにも `scale.x = -1` を付与し、SD・頭部アイコンだけを鏡像のまま文字は正向きで読めるようにした（`combat_presentation.gd` の `_make_unit_slot`）。
+- **キャプチャタイミング**: `capture_combat.gd` で演出 `visible` になったフレームから 40 フレーム後に `shot_combat_presentation.png` を保存するよう変更（入場スライド途中のフレームを撮影）。
+- **再検証**: エンジンテスト **460 PASS**。スクショを `xvfb-run` + OpenGL3 で再取得。

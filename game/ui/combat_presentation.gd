@@ -90,6 +90,7 @@ func _make_unit_slot(face_right: bool) -> Control:
 	if not face_right:
 		n.scale.x = -1
 		n.pivot_offset = Vector2(110, 110)
+		ph.scale.x = -1
 	return n
 
 func _make_cutin_layer() -> Control:
