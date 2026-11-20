@@ -5,6 +5,11 @@ extends RefCounted
 const ADAPT_MOD := {"S": 1.1, "A": 1.0, "B": 0.9, "C": 0.8, "D": 0.5}
 const SIZE_MOD_PER_RANK := 0.10
 
+## Q02 adopted option B: pilot melee/ranged adds (stat - 100) * 0.5 to the
+## attack side of base_damage. Var (not const) so the balance harness can
+## still A/B/C without editing code.
+static var offense_coef := 0.5
+
 ## defender stance: "none" | "counter" | "defend" | "evade"
 static func hit_rate(att: CombatUnit, def: CombatUnit, wpn: Dictionary, map: GameMap, def_stance := "none") -> float:
 	if att.has_flag("hicchuu"):
@@ -34,7 +39,10 @@ static func base_damage(att: CombatUnit, def: CombatUnit, wpn: Dictionary, map: 
 	var adapt: float = ADAPT_MOD[String(att.ratings().get(domain, "A"))]
 	var size_mod := 1.0 + SIZE_MOD_PER_RANK * (att.size_rank() - def.size_rank())
 	var wpn_mod := 1.0 + 0.05 * int(att.mods.get("weapon", 0))
+	var attr: String = wpn.get("attr", "melee")
+	var p_stat := float(att.pilot().get(attr, 100))
 	var raw: float = float(wpn["power"]) * wpn_mod * (att.morale / 100.0) * size_mod * adapt \
+		+ (p_stat - 100.0) * offense_coef \
 		- float(def.armor()) * (def.morale / 100.0)
 	if att.has_flag("nekketsu"):
 		raw *= 2.0

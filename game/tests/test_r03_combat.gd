@@ -24,21 +24,22 @@ func run(t: SceneTree) -> void:
 	var pct2 := Combat.hit_rate(weak, def2, db.weapon("w_enemy_crust_walker_1"), b.map)
 	t.eq(pct2, 0.0, "hit rate clamps at 0")
 
-	# damage: power*morale*size*adapt - armor*defmorale
+	# damage: power*morale*size*adapt + (ranged-100)*coef - armor*defmorale
 	var dmg := Combat.base_damage(att, def, wpn, b.map)
-	var base_expect := int(round(3500 * 1.0 * (100 / 100.0) * (1.0 + 0.1 * (1 - 1)) * 1.0 - 1100 * 1.0))
-	t.eq(dmg, maxi(0, base_expect), "base damage formula")
-	# defend halves, tekppai quarters
+	var p_term: float = (float(att.pilot()["ranged"]) - 100.0) * Combat.offense_coef
+	var raw_expect: float = 3500 * 1.0 * (100 / 100.0) * (1.0 + 0.1 * (1 - 1)) * 1.0 + p_term - 1100 * 1.0
+	t.eq(dmg, maxi(0, int(round(raw_expect))), "base damage formula")
+	# defend halves, tekppai quarters (multipliers apply to unrounded raw)
 	var dmg_def := Combat.base_damage(att, def, wpn, b.map, "defend")
-	t.eq(dmg_def, maxi(0, int(round(base_expect * 0.5))), "defend halves")
+	t.eq(dmg_def, maxi(0, int(round(raw_expect * 0.5))), "defend halves")
 	def.flags["tekppai"] = {"mode": "turn"}
 	var dmg_wall := Combat.base_damage(att, def, wpn, b.map)
-	t.eq(dmg_wall, maxi(0, int(round(base_expect * 0.25))), "tekppai x0.25")
+	t.eq(dmg_wall, maxi(0, int(round(raw_expect * 0.25))), "tekppai x0.25")
 	def.flags.erase("tekppai")
 	# nekketsu doubles
 	att.flags["nekketsu"] = {"mode": "once"}
 	var dmg_hot := Combat.base_damage(att, def, wpn, b.map)
-	t.eq(dmg_hot, maxi(0, int(round(base_expect * 2.0))), "nekketsu x2")
+	t.eq(dmg_hot, maxi(0, int(round(raw_expect * 2.0))), "nekketsu x2")
 	att.flags.erase("nekketsu")
 
 	# crit formula + clamp
