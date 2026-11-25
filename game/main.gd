@@ -41,6 +41,21 @@ var _boss_bgm_active := false
 var _play_talk_bgm := true
 
 func _ready() -> void:
+	# Bundled Japanese font as the project-wide default (same pattern as
+	# the FE SRPG): the Web build has no system fonts, so without this
+	# all CJK text renders as tofu. Setting the root viewport's theme
+	# cascades to every Control, CanvasLayer children included.
+	var jp_font := load("res://assets/fonts/NotoSansJP-Regular.ttf") as Font
+	if jp_font != null:
+		var ui_theme := Theme.new()
+		ui_theme.default_font = jp_font
+		get_tree().root.theme = ui_theme
+		# The viewport theme does NOT cascade through CanvasLayer, so the
+		# two CanvasLayer UIs (title, combat presentation) need it directly.
+		title_screen.theme = ui_theme
+		var cp_root: Variant = combat_pres.get("_root")
+		if cp_root is Control:
+			(cp_root as Control).theme = ui_theme
 	db = DataDB.load_all()
 	party = Party.new(db)
 	rng = Srng.new()
