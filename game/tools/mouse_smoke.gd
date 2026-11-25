@@ -43,7 +43,13 @@ func _inject_motion(pos: Vector2) -> void:
 	var mm := InputEventMouseMotion.new()
 	mm.position = _to_window(pos)
 	Input.parse_input_event(mm)
-	root.push_unhandled_input(mm)
+	# push_unhandled_input expects viewport (canvas) coords, not window
+	# coords: with stretch enabled the two can differ and a window-coords
+	# push lands on the wrong cell. (push_input is not a substitute: the
+	# GUI phase consumes the event before _unhandled_input sees it.)
+	var mm2 := InputEventMouseMotion.new()
+	mm2.position = pos
+	root.push_unhandled_input(mm2)
 
 func _click_canvas(pos: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 	## click on the map area: real dispatch through _unhandled_input
@@ -54,7 +60,11 @@ func _click_canvas(pos: Vector2, button := MOUSE_BUTTON_LEFT) -> void:
 		mb.pressed = pressed
 		mb.position = _to_window(pos)
 		Input.parse_input_event(mb)
-		root.push_unhandled_input(mb)
+		var mb2 := InputEventMouseButton.new()
+		mb2.button_index = button
+		mb2.pressed = pressed
+		mb2.position = pos
+		root.push_unhandled_input(mb2)
 
 func _click_control(c: Control, pos := Vector2.ZERO) -> void:
 	## click on a Control: feed the same InputEventMouseButton a real click

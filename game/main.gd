@@ -15,7 +15,7 @@ enum Phase { TITLE, DIALOGUE, MAP, LOCKED }
 @onready var dialogue: DialogueWindow = $DialogueWindow
 @onready var intermission: IntermissionMenu = $IntermissionMenu
 @onready var combat_pres = $CombatPresentation
-@onready var title_screen: TitleScreen = $TitleScreen
+@onready var title_screen: TitleScreen = $TitleLayer/TitleScreen
 
 var db: DataDB
 var party: Party
@@ -35,6 +35,7 @@ var _result_label: Label
 
 var _talk_queue: Array = []    # scenario file paths to play in order
 var _talk_context := ""        # "prologue" | "pre" | "event" | "enemy_pre" | "combat" | "post"
+var _prologue_pending := false # new game: play prologue before ep01 pre-talk (inside the episode's camera regime)
 var _reward_applied := false
 var _boss_bgm_active := false
 var _play_talk_bgm := true
@@ -78,9 +79,8 @@ func _on_new_game() -> void:
 	party = Party.new(db)
 	title_screen.visible = false
 	_talk_queue.clear()
-	_talk_context = "prologue"
-	_queue_talk("prologue")
-	_play_next_talk()
+	_prologue_pending = true
+	_start_episode(0)
 
 func _on_continue() -> void:
 	var loaded := Party.load(db, TitleScreen.SAVE_PATH)
@@ -135,6 +135,9 @@ func _start_episode(idx: int) -> void:
 	units.bind(session.battle)
 	map_view.camera.make_current()
 	_talk_context = "pre"
+	if _prologue_pending:
+		_prologue_pending = false
+		_queue_talk("prologue")
 	_queue_talk(session.episode.get("pre", ""))
 	_play_talk_bgm = true
 	_play_next_talk()
