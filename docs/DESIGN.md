@@ -1,3 +1,5 @@
+> **レーン停止の注記（2026-11-25）**: Vertex AI（GCP）レーンはユーザーの指示で全面停止（GDPクレジット超過により実費請求が発生したため）。Vertexヘルパー経由 Gemini、Gemini CLI（Vertex認証）、パートナーモデルはいずれも使用禁止。シナリオ作成は Codex レーン（フォールバック）で進める。再開はユーザーが解除を指示したときのみ。Phase 7 のプロローグは停止前に Gemini CLI で生成済み。
+
 > **担当変更の注記（2026-11-20）**: agy（Antigravity）への委任は全面停止中（個人 Google AI Pro ログインの他社エージェント経由利用が Antigravity 追加規約 §6 に抵触するため、ユーザー決定）。代替レーンとして **Vertex AI 経由の Gemini 4 Neon** が開通済み（ヘルパー `~/workspace/custom-connectors/custom.vertex-gemini/bin/vertex_gemini.py`、課金は GDP クレジット）。今後のシナリオ作成は Vertex 経由 Neon を第一選択とし、Codex は予備フォールバックとして維持する。
 
 # DESIGN.md 骨子 — スパロボ風オリジナルロボットSRPG
