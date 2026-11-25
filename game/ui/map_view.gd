@@ -4,6 +4,7 @@ extends Node2D
 
 signal cursor_moved(cell: Vector2i)
 signal cell_clicked(cell: Vector2i)
+signal right_clicked(cell: Vector2i)
 
 var game_map: GameMap
 var cursor := Vector2i.ZERO
@@ -17,6 +18,8 @@ var zoom_max := 2.0
 var _dragging := false
 var _drag_start := Vector2.ZERO
 var _cam_start := Vector2.ZERO
+var _right_dragging := false
+var _right_moved := false
 
 func _ready() -> void:
 	camera = Camera2D.new()
@@ -88,23 +91,45 @@ func _unhandled_input(event: InputEvent) -> void:
 			camera.zoom = (camera.zoom / 1.1).clamp(Vector2(zoom_min, zoom_min), Vector2(zoom_max, zoom_max))
 			get_viewport().set_input_as_handled()
 		elif mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed:
-			var cell := _mouse_to_cell()
+			var cell := _screen_to_cell(mb.position)
 			if game_map.in_bounds(cell):
 				set_cursor(cell)
 				cell_clicked.emit(cell)
 			get_viewport().set_input_as_handled()
-		elif mb.button_index == MOUSE_BUTTON_MIDDLE or mb.button_index == MOUSE_BUTTON_RIGHT:
+		elif mb.button_index == MOUSE_BUTTON_RIGHT:
+			if mb.pressed:
+				_right_dragging = true
+				_right_moved = false
+				_drag_start = mb.position
+				_cam_start = camera.position
+			else:
+				if _right_dragging and not _right_moved:
+					var cell := _screen_to_cell(mb.position)
+					if game_map.in_bounds(cell):
+						right_clicked.emit(cell)
+				_right_dragging = false
+			get_viewport().set_input_as_handled()
+		elif mb.button_index == MOUSE_BUTTON_MIDDLE:
 			_dragging = mb.pressed
 			_drag_start = mb.position
 			_cam_start = camera.position
 			get_viewport().set_input_as_handled()
-	if event is InputEventMouseMotion and _dragging:
+	if event is InputEventMouseMotion:
 		var mm := event as InputEventMouseMotion
-		var delta := (mm.position - _drag_start) / camera.zoom
-		camera.position = _cam_start - delta
-		get_viewport().set_input_as_handled()
+		if _right_dragging:
+			if _right_moved or mm.position.distance_to(_drag_start) > 8.0:
+				_right_moved = true
+				camera.position = _cam_start - (mm.position - _drag_start) / camera.zoom
+			get_viewport().set_input_as_handled()
+		elif _dragging:
+			camera.position = _cam_start - (mm.position - _drag_start) / camera.zoom
+			get_viewport().set_input_as_handled()
+		else:
+			var cell := _screen_to_cell(mm.position)
+			if game_map.in_bounds(cell):
+				set_cursor(cell)
 
-func _mouse_to_cell() -> Vector2i:
+func _screen_to_cell(screen_pos: Vector2) -> Vector2i:
 	var tw := MapColors.TILE_PX
-	var world := get_global_mouse_position()
-	return Vector2i(int(floor(world.x / tw)), int(floor(world.y / tw)))
+	var local := make_canvas_position_local(screen_pos)
+	return Vector2i(int(floor(local.x / tw)), int(floor(local.y / tw)))

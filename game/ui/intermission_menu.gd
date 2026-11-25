@@ -3,6 +3,7 @@ class_name IntermissionMenu
 extends PanelContainer
 
 signal closed
+signal title_requested
 
 var session: BattleSession
 var info: Label
@@ -42,6 +43,20 @@ func _ready() -> void:
 	cont.text = "戻る"
 	cont.pressed.connect(_close)
 	row.add_child(cont)
+	var title_btn := Button.new()
+	title_btn.text = "タイトルに戻る"
+	row.add_child(title_btn)
+	var confirm := ConfirmationDialog.new()
+	confirm.name = "TitleConfirm"
+	confirm.title = "確認"
+	confirm.dialog_text = "タイトルに戻りますか？\n（セーブしていない進行は失われます）"
+	confirm.ok_button_text = "タイトルに戻る"
+	confirm.cancel_button_text = "やめる"
+	confirm.confirmed.connect(func():
+		visible = false
+		title_requested.emit())
+	add_child(confirm)
+	title_btn.pressed.connect(func(): confirm.popup_centered())
 
 func open(sess: BattleSession) -> void:
 	session = sess

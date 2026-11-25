@@ -4,6 +4,7 @@ extends PanelContainer
 
 signal confirmed
 signal cancelled
+signal stance_selected(stance: String)
 
 var body: Label
 var att_stance := "counter"
@@ -19,16 +20,28 @@ func _ready() -> void:
 	body = Label.new()
 	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(body)
+	var stances := HBoxContainer.new()
+	v.add_child(stances)
+	var stance_label := Label.new()
+	stance_label.text = "反撃:"
+	stances.add_child(stance_label)
+	for sid in ["counter", "defend", "evade"]:
+		var b := Button.new()
+		b.text = _stance_label(sid)
+		b.pressed.connect(func():
+			GameAudio.play_se("select")
+			stance_selected.emit(sid))
+		stances.add_child(b)
 	var row := HBoxContainer.new()
 	v.add_child(row)
 	var ok := Button.new()
-	ok.text = "実行"
+	ok.text = "攻撃する"
 	ok.pressed.connect(func():
 		GameAudio.play_se("confirm")
 		confirmed.emit())
 	row.add_child(ok)
 	var no := Button.new()
-	no.text = "戻る"
+	no.text = "やめる"
 	no.pressed.connect(func():
 		GameAudio.play_se("cancel")
 		cancelled.emit())

@@ -9,6 +9,7 @@ var mods: Dictionary = {}     # unit_id -> {param: stage}
 var roster: Dictionary = {}   # pilot_id -> true (officially joined, deployable)
 var features: Dictionary = {} # feature flag -> true ("modify", "swap")
 var unlocks: Dictionary = {}  # unit_id -> {weapon_id: true} (e.g. eldmir finisher)
+var meta: Dictionary = {}     # free-form progress meta (resume_ep etc.); absent in old saves
 
 func _init(_db: DataDB) -> void:
 	db = _db
@@ -118,7 +119,7 @@ func serialize() -> Dictionary:
 		pilots[pid] = db.pilots[pid].duplicate(true)
 	return {"version": SAVE_VERSION, "funds": funds, "mods": mods.duplicate(true),
 		"roster": roster.duplicate(true), "features": features.duplicate(true),
-		"unlocks": unlocks.duplicate(true), "pilots": pilots}
+		"unlocks": unlocks.duplicate(true), "pilots": pilots, "meta": meta.duplicate(true)}
 
 static func deserialize(db: DataDB, d: Dictionary) -> Party:
 	var p := Party.new(db)
@@ -127,6 +128,7 @@ static func deserialize(db: DataDB, d: Dictionary) -> Party:
 	p.roster = d.get("roster", {})
 	p.features = d.get("features", {})
 	p.unlocks = d.get("unlocks", {})
+	p.meta = d.get("meta", {})
 	for pid in d.get("pilots", {}):
 		db.pilots[pid] = d["pilots"][pid]
 	return p

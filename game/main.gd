@@ -3,7 +3,7 @@ extends Control
 const CombatSequenceBuilder := preload("res://ui/combat_sequence.gd")
 const PresentationSettings := preload("res://ui/combat_presentation_settings.gd")
 
-enum Phase { DIALOGUE, MAP, LOCKED }
+enum Phase { TITLE, DIALOGUE, MAP, LOCKED }
 
 @onready var world: Node2D = $World
 @onready var map_view: MapView = $World/MapView
@@ -15,6 +15,7 @@ enum Phase { DIALOGUE, MAP, LOCKED }
 @onready var dialogue: DialogueWindow = $DialogueWindow
 @onready var intermission: IntermissionMenu = $IntermissionMenu
 @onready var combat_pres = $CombatPresentation
+@onready var title_screen: TitleScreen = $TitleScreen
 
 var db: DataDB
 var party: Party
@@ -33,9 +34,8 @@ var _move_cancel_pos: Vector2i
 var _result_label: Label
 
 var _talk_queue: Array = []    # scenario file paths to play in order
-var _talk_context := ""        # "pre" | "event" | "enemy_pre" | "combat" | "post"
+var _talk_context := ""        # "prologue" | "pre" | "event" | "enemy_pre" | "combat" | "post"
 var _reward_applied := false
-var _title_bgm_done := false
 var _boss_bgm_active := false
 var _play_talk_bgm := true
 
@@ -49,11 +49,14 @@ func _ready() -> void:
 	_result_label.position = Vector2(520, 8)
 	add_child(_result_label)
 	_wire_signals()
-	_start_episode(0)
+	ui_phase = Phase.TITLE
+	title_screen.open()
+	GameAudio.play_bgm("title")
 
 func _wire_signals() -> void:
 	map_view.cursor_moved.connect(_on_cursor_moved)
 	map_view.cell_clicked.connect(_on_cell_clicked)
+	map_view.right_clicked.connect(_on_map_right_click)
 	commands.command_selected.connect(_on_command)
 	commands.weapon_selected.connect(_on_weapon)
 	commands.spirit_selected.connect(_on_spirit)
@@ -61,9 +64,61 @@ func _wire_signals() -> void:
 	commands.cancelled.connect(_cancel_move)
 	preview.confirmed.connect(_execute_attack)
 	preview.cancelled.connect(_back_from_preview)
+	preview.stance_selected.connect(_on_stance)
 	dialogue.finished.connect(_on_dialogue_done)
 	status.closed.connect(func(): ui_phase = Phase.MAP)
 	intermission.closed.connect(_on_intermission_closed)
+	intermission.title_requested.connect(_back_to_title)
+	title_screen.new_game_requested.connect(_on_new_game)
+	title_screen.continue_requested.connect(_on_continue)
+
+## ---- title / boot flow ----
+func _on_new_game() -> void:
+	db = DataDB.load_all()
+	party = Party.new(db)
+	title_screen.visible = false
+	_talk_queue.clear()
+	_talk_context = "prologue"
+	_queue_talk("prologue")
+	_play_next_talk()
+
+func _on_continue() -> void:
+	var loaded := Party.load(db, TitleScreen.SAVE_PATH)
+	if loaded == null:
+		_show_msg("ロード失敗（データ破損）")
+		return
+	party = loaded
+	var ep := int(party.meta.get("resume_ep", 0))
+	title_screen.visible = false
+	_start_episode(ep)
+
+func _back_to_title() -> void:
+	if combat_pres.visible:
+		return
+	_close_overlays()
+	_talk_queue.clear()
+	ui_phase = Phase.TITLE
+	title_screen.open()
+	GameAudio.play_bgm("title")
+
+func _on_map_right_click(_cell: Vector2i) -> void:
+	if ui_phase != Phase.MAP:
+		return
+	if pending_spirit != "" or pending_weapon != "":
+		pending_spirit = ""
+		pending_weapon = ""
+		pending_target = null
+		map_view.clear_highlights()
+		commands.show_root()
+		GameAudio.play_se("cancel")
+		return
+	if commands.visible or preview.visible or status.visible:
+		_close_overlays()
+		return
+	if selected:
+		_cancel_move()
+		return
+	_open_intermission()
 
 ## ---- episode / talk flow ----
 func _start_episode(idx: int) -> void:
@@ -72,6 +127,7 @@ func _start_episode(idx: int) -> void:
 		ui_phase = Phase.LOCKED
 		return
 	ep_idx = idx
+	party.meta["resume_ep"] = idx
 	_reward_applied = false
 	_boss_bgm_active = false
 	session = BattleSession.bootstrap_episode(db.episodes[idx], db, party, rng)
@@ -80,13 +136,7 @@ func _start_episode(idx: int) -> void:
 	map_view.camera.make_current()
 	_talk_context = "pre"
 	_queue_talk(session.episode.get("pre", ""))
-	if idx == 0 and not _title_bgm_done:
-		_play_talk_bgm = false
-		GameAudio.play_bgm("title", false)
-		if not GameAudio.bgm_player().finished.is_connected(_on_title_bgm_finished):
-			GameAudio.bgm_player().finished.connect(_on_title_bgm_finished)
-	else:
-		_play_talk_bgm = true
+	_play_talk_bgm = true
 	_play_next_talk()
 	_refresh_hud()
 
@@ -107,14 +157,12 @@ func _play_next_talk() -> void:
 func _on_dialogue_done() -> void:
 	_play_next_talk()
 
-func _on_title_bgm_finished() -> void:
-	_title_bgm_done = true
-	_play_talk_bgm = true
-	if ui_phase == Phase.DIALOGUE:
-		GameAudio.play_bgm("talk")
-
 func _on_talks_done() -> void:
 	match _talk_context:
+		"prologue":
+			_start_episode(0)
+			_talk_context = ""
+			return
 		"pre", "event":
 			ui_phase = Phase.MAP
 		"enemy_pre":
@@ -132,6 +180,9 @@ func _on_talks_done() -> void:
 	_refresh_bgm()
 
 func _refresh_bgm() -> void:
+	if ui_phase == Phase.TITLE or title_screen.visible:
+		GameAudio.play_bgm("title")
+		return
 	if dialogue.visible or ui_phase == Phase.DIALOGUE:
 		if _play_talk_bgm:
 			GameAudio.play_bgm("talk")
@@ -184,6 +235,8 @@ func _on_battle_result() -> void:
 		ui_phase = Phase.LOCKED
 
 func _refresh_hud() -> void:
+	if session == null:
+		return
 	hud.set_phase(session.battle)
 	hud.show_terrain(session.db, session.battle.map, map_view.cursor)
 	var u := session.battle.unit_at(map_view.cursor)
@@ -199,6 +252,8 @@ func _on_cursor_moved(_cell: Vector2i) -> void:
 	_refresh_hud()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if ui_phase == Phase.TITLE or title_screen.visible:
+		return
 	if ui_phase == Phase.LOCKED and not combat_pres.visible:
 		return
 	if dialogue.visible:
